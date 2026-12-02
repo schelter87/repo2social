@@ -31,3 +31,39 @@ Alles bleibt auf deinem Rechner (`config.json`, `data/`), bis du selbst etwas ve
 - Schriften in `static/fonts`: **SIL Open Font License 1.1** (Lizenzdateien mitgeben)
 
 Forks und Weiterentwicklungen sind ausdrücklich erwünscht, siehe `CONTRIBUTING.md`.
+
+---
+
+# repo2social 🚀 (English)
+
+**Share projects, websites, photos and videos on many platforms at once** – with readable screenshots, images with text, short videos for Reels/TikTok/Shorts/Twitch Stories and ready-made post texts. Runs locally on your computer. No tracking. **MIT-0**: free to use and fork, no attribution required.
+
+> The full, searchable help (FAQ, documentation, privacy, licenses) is built into the app under **ℹ️ Über / About** – in German, plain German and English. The files are in `static/about/`.
+
+## Getting started
+
+1. Install **Python 3.10+** ([python.org](https://www.python.org/downloads/); on Windows tick "Add Python to PATH"). For videos also install **FFmpeg** (`winget install ffmpeg`, `brew install ffmpeg` or your package manager).
+2. **Windows:** double-click `start.bat` · **macOS/Linux:** `./start.sh`
+3. Your browser opens `http://localhost:8787`.
+
+## Features
+
+- **Sources:** GitHub repositories (repo page, `index.html`, `sitemap.xml`, folders) or **without GitHub**: your own photos, videos, any web address, your own website as ZIP, files or folder
+- **Screenshots** at desktop, tablet and phone size, in German and English, with **readability and contrast checks**
+- **Ready-made graphics** in 4:5, 9:16 and 16:9
+- **Studio:** put text on images, create **short videos** in 9:16/4:5/1:1/16:9 with music, zoom and a closing card
+- **Automatic posting:** Mastodon, Bluesky, Lemmy, PeerTube (video), Pixelfed, Misskey, Threads, Instagram, LinkedIn, TikTok (as a draft in the app), Telegram, Discord, X (with reservations, paid)
+- **Manual upload** with a ready package: Twitch Story, Xing, YouTube Shorts, TikTok, LinkedIn, Facebook, Reddit, WhatsApp, Pinterest
+- **Download** single files or a ZIP with all texts
+- **Accessibility:** light/dark mode, high-contrast colour schemes, colour picker, reader-friendly fonts, borders, zoom 50–300 %, full keyboard control, screen reader announcements
+- **Feedback** via GitHub issue, email or copied text – nothing is sent automatically
+
+## Privacy in one sentence
+Everything stays on your computer (`config.json`, `data/`) until you publish, shorten a link or send something yourself. Details: **ℹ️ About → Privacy**.
+
+## License
+- Code: **MIT-0** (see `LICENSE`) – no attribution required
+- Documentation: **CC0 1.0**
+- Fonts in `static/fonts`: **SIL Open Font License 1.1** (include the license files)
+
+Forks and further development are explicitly welcome, see `CONTRIBUTING.md`.
