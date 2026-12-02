@@ -1,0 +1,11 @@
+name: 💡 Idee oder Wunsch
+description: Neue Funktion, neue Plattform, Verbesserung
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Deine Idee
+      description: Was soll repo2social können? Wofür brauchst du es?
+    validations:
+      required: true
