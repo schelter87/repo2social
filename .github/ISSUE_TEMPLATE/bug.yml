@@ -1,0 +1,21 @@
+name: 🐞 Fehler melden
+description: Etwas funktioniert nicht wie erwartet
+labels: [bug]
+body:
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du gemacht, was ist passiert, was hättest du erwartet?
+    validations:
+      required: true
+  - type: input
+    id: plattform
+    attributes:
+      label: Betroffene Plattform oder Schritt
+      placeholder: z. B. Bluesky, Studio, Screenshots
+  - type: textarea
+    id: technik
+    attributes:
+      label: Technische Infos
+      description: Version, Betriebssystem, Browser. Bitte KEINE Zugangsdaten einfügen!
