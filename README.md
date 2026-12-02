@@ -1,5 +1,7 @@
 # repo2social 🚀
 
+🌐 **Webseite:** https://schelter87.github.io/repo2social/ · ⬇ **Download:** [neueste Version](../../releases/latest)
+
 **Projekte, Webseiten, Fotos und Videos auf vielen Plattformen gleichzeitig teilen** – mit lesbaren Screenshots, Bildern mit Text, Kurzvideos für Reels/TikTok/Shorts/Twitch-Storys und fertigen Texten. Läuft lokal auf deinem Rechner. Kein Tracking. **MIT-0**: frei nutzbar und forkbar, auch ohne Namensnennung.
 
 > Die vollständige, durchsuchbare Hilfe (FAQ, Dokumentation, Datenschutz, Lizenzen) steckt in der App unter **ℹ️ Über**: auf Deutsch, in einfacher Sprache und auf Englisch. Die Dateien liegen in `static/about/`.
@@ -108,6 +110,8 @@ Forks und Weiterentwicklungen sind ausdrücklich erwünscht, siehe `CONTRIBUTING
 ---
 
 # repo2social 🚀 English
+
+🌐 **Website:** https://schelter87.github.io/repo2social/en/ · ⬇ **Download:** [latest release](../../releases/latest)
 
 **Share projects, websites, photos and videos on many platforms at once** – with readable screenshots, images with text, short videos for Reels/TikTok/Shorts/Twitch Stories and ready-made post texts. Runs locally on your computer. No tracking. **MIT-0**: free to use and fork, no attribution required.
 

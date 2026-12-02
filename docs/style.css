@@ -1,0 +1,48 @@
+/* repo2social – Projekt-Webseite · MIT-0 · ohne Tracking, ohne externe Schriften */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root { --bg: #f6f7f9; --panel: #fff; --text: #1b1f24; --muted: #4f5761; --line: #c9ced6; --accent: #4040b8; --on-accent: #fff; --focus: #0a66ff; --chip: #eceff3; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --panel: #161b22; --text: #e6edf3; --muted: #a8b1bb; --line: #3d444d; --accent: #a5a5ff; --on-accent: #0d1117; --focus: #58a6ff; --chip: #232a33; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 20px; }
+body { margin: 0; font: 18px/1.6 "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: 12px; top: -80px; background: var(--accent); color: var(--on-accent); padding: 10px 16px; border-radius: 8px; font-weight: 700; z-index: 10; }
+.skip:focus { top: 12px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+header.top { border-bottom: 1px solid var(--line); background: var(--panel); }
+header.top .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; }
+.brand { font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+header nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; }
+.hero { padding: 56px 0 40px; }
+.hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -.01em; }
+.hero p.lead { font-size: 21px; max-width: 760px; color: var(--muted); margin: 0 0 26px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 2px solid var(--accent); min-height: 48px; }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.secondary { color: var(--accent); background: transparent; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 26px 0 0; }
+.facts li { background: var(--chip); border-radius: 999px; padding: 4px 14px; font-size: 16px; }
+section.block { padding: 34px 0; border-top: 1px solid var(--line); }
+section.block h2 { font-size: 30px; margin: 0 0 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.card h3 { margin: 0 0 6px; font-size: 20px; }
+.card p { margin: 0; color: var(--muted); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 22px; }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 10px 14px; font-size: 16px; color: var(--muted); }
+ol.steps { padding-left: 1.3em; } ol.steps li { margin: 8px 0; }
+.plats { columns: 2 260px; padding-left: 1.2em; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin: 10px 0; }
+summary { cursor: pointer; padding: 12px 0; font-weight: 700; }
+details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+code { background: var(--chip); padding: 1px 6px; border-radius: 5px; font-size: .9em; }
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+@media (max-width: 520px) { .shots { grid-template-columns: 1fr; } }
