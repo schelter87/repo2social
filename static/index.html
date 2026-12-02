@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>repo2social – GitHub-Projekte teilen</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/display.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="brand"><span aria-hidden="true">🚀</span> <b>repo2social</b> <span class="muted">GitHub → Social Media</span></div>
+  <nav aria-label="Werkzeuge">
+    <button type="button" class="btn-display" id="btnDisplay" aria-haspopup="dialog" title="Anzeige &amp; Barrierefreiheit (Alt+Umschalt+A)">⚙️ Anzeige</button>
+    <button type="button" id="btnTheme" aria-pressed="false" title="Hell/Dunkel umschalten (Alt+Umschalt+D)">☀️ <span>Hell</span></button>
+    <div class="zoomgrp" role="group" aria-label="Zoom">
+      <button type="button" id="zoomOut" aria-label="Verkleinern" title="Verkleinern (Alt+Umschalt+−)">A−</button>
+      <button type="button" id="zoomReset" aria-label="Zoom auf 100 Prozent zurücksetzen" title="Zoom zurücksetzen (Alt+Umschalt+0)"><output id="zoomVal">100 %</output></button>
+      <button type="button" id="zoomIn" aria-label="Vergrößern" title="Vergrößern (Alt+Umschalt++)">A+</button>
+    </div>
+    <button type="button" id="btnSettings" aria-haspopup="dialog">🔑 Konten</button>
+    <a class="navlink" href="/about" id="lnkAbout">ℹ️ Über</a>
+    <button type="button" id="btnFeedback" aria-haspopup="dialog">💬 Feedback</button>
+    <button type="button" id="btnProjects" aria-haspopup="dialog">🗂 Projekte</button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- 1 · Quelle -->
+  <section class="step" id="s1" aria-labelledby="h1">
+    <h2 id="h1"><span class="num" aria-hidden="true">1</span> Was möchtest du teilen?</h2>
+    <div class="seg modepick" role="radiogroup" aria-label="Art des Beitrags">
+      <label class="check"><input type="radio" name="mode" value="github" checked> 🐙 Ein GitHub-Projekt</label>
+      <label class="check"><input type="radio" name="mode" value="free"> ✏️ Etwas anderes (ohne GitHub): eigene Fotos, Videos, Webseite, Ankündigung …</label>
+    </div>
+    <div id="freeBox" class="hidden"></div>
+    <div id="ghBox">
+    <form id="scanForm" class="row" role="search">
+      <label for="scanInput" class="sr-only">GitHub-Benutzername oder Repo-Link</label>
+      <input id="scanInput" placeholder="Benutzername (z. B. octocat) oder Repo-Link (https://github.com/owner/repo)" autocomplete="off" required>
+      <button class="primary" type="submit">Suchen</button>
+    </form>
+    <p class="hint">Danach wählst du, was angeschaut werden soll: die GitHub-Seite selbst, <code>index.html</code>-Dateien, eine <code>sitemap.xml</code>, einen Ordner oder eine eigene Adresse.</p>
+    <div id="scanResult"></div>
+    </div>
+  </section>
+
+  <!-- 2 · Fortschritt -->
+  <section class="step hidden" id="s2" aria-labelledby="h2">
+    <h2 id="h2"><span class="num" aria-hidden="true">2</span> Screenshots werden erstellt</h2>
+    <div class="progress" role="progressbar" aria-label="Fortschritt"><div class="bar"></div></div>
+    <ul id="jobLog" class="log"></ul>
+  </section>
+
+  <!-- 3 · Bilder -->
+  <section class="step hidden" id="s3" aria-labelledby="h3">
+    <h2 id="h3"><span class="num" aria-hidden="true">3</span> Bilder auswählen</h2>
+    <p class="hint">„gut lesbar“ = die Schrift ist auf dem Handy gut lesbar. Die Pixelzahl ist die Schriftgröße, wenn das Bild auf einem Handy in voller Breite erscheint. Mit dem runden Knopf oben links wählst du ein Bild aus, ein Klick aufs Bild vergrößert es.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter"></div>
+    <h3 id="hCards">Fertige Grafiken</h3>
+    <ul class="grid" id="cardGrid" aria-labelledby="hCards"></ul>
+    <h3 id="hShots">Screenshots</h3>
+    <ul class="grid" id="shotGrid" aria-labelledby="hShots"></ul>
+  </section>
+
+  <!-- 4 · Eigene Medien -->
+  <section class="step hidden" id="s4" aria-labelledby="h4">
+    <h2 id="h4"><span class="num" aria-hidden="true">4</span> Eigene Fotos &amp; Videos <span class="muted small">(optional)</span></h2>
+    <div class="drop" id="drop">
+      <p>📎 Dateien hierher ziehen oder</p>
+      <button type="button" id="btnPickFiles">Dateien auswählen …</button>
+      <input type="file" id="fileInput" multiple accept="image/*,video/*" class="sr-only" tabindex="-1" aria-hidden="true">
+      <p class="muted small">JPG, PNG, WebP, GIF, HEIC · MP4, MOV, WebM – Videos werden bei Bedarf automatisch umgewandelt</p>
+    </div>
+    <ul class="grid" id="upGrid" aria-label="Hochgeladene Dateien"></ul>
+    <h3 id="hSel">Deine Auswahl <span class="muted small" id="selCount"></span></h3>
+    <p class="hint">Reihenfolge = Reihenfolge im Beitrag. Die Bildbeschreibung (Alt-Text) hilft blinden Menschen und wird auf Mastodon, Bluesky, Pixelfed und Threads mitgeschickt.</p>
+    <ol id="selection" class="selection" aria-labelledby="hSel"></ol>
+  </section>
+
+  <!-- 5 · Studio -->
+  <section class="step hidden" id="s5" aria-labelledby="h5">
+    <h2 id="h5"><span class="num" aria-hidden="true">5</span> Studio: Text auf Bilder &amp; Kurzvideo <span class="muted small">(optional)</span></h2>
+    <p class="hint">Mach aus deiner Auswahl Bilder mit Text oder ein Kurzvideo im Hochformat – passend für Instagram-Reels und -Storys, TikTok, YouTube Shorts und Twitch-Storys. Die Ergebnisse kannst du posten oder herunterladen.</p>
+    <div id="studio"></div>
+  </section>
+
+  <!-- 6 · Texte -->
+  <section class="step hidden" id="s6" aria-labelledby="h6">
+    <h2 id="h6"><span class="num" aria-hidden="true">6</span> Link &amp; Texte</h2>
+    <div class="row wrap">
+      <div class="field grow"><label for="linkTarget">Link-Ziel</label><select id="linkTarget"></select></div>
+      <div class="field grow hidden" id="customLinkWrap"><label for="customLink">Eigener Link</label><input id="customLink" placeholder="https://…" inputmode="url"></div>
+      <div class="field"><span id="lblShort">Kurzlink</span><div class="pill" id="shortLink" aria-labelledby="lblShort">–</div></div>
+    </div>
+    <div class="row wrap">
+      <div class="field"><label for="textLang">Sprache</label>
+        <select id="textLang"><option value="de">Deutsch</option><option value="en">Englisch</option><option value="both">Beide</option></select></div>
+      <button type="button" id="btnTemplate">Texte aus Vorlage</button>
+      <button type="button" id="btnAI">✨ Texte mit KI</button>
+      <span class="muted small" id="aiHint"></span>
+    </div>
+    <div id="texts" class="texts"></div>
+  </section>
+
+  <!-- 7 · Veröffentlichen -->
+  <section class="step hidden" id="s7" aria-labelledby="h7">
+    <h2 id="h7"><span class="num" aria-hidden="true">7</span> Veröffentlichen &amp; herunterladen</h2>
+    <h3 id="hAuto">Automatisch posten</h3>
+    <ul class="plats" id="plats" aria-labelledby="hAuto"></ul>
+    <details class="sgroup" id="manualBox"><summary>Von Hand hochladen – Paket + Text für Plattformen ohne Schnittstelle (Twitch-Story, Xing, YouTube Shorts, TikTok …)</summary>
+      <ul class="plats" id="platsManual" aria-label="Plattformen zum Hochladen von Hand"></ul></details>
+    <label class="check"><input type="checkbox" id="igStory" checked> Instagram: zusätzlich Story mit der Story-Grafik posten</label>
+    <div class="row wrap">
+      <button type="button" id="btnDry">Testlauf (nichts wird gepostet)</button>
+      <button type="button" class="primary big" id="btnPublish">🚀 Jetzt veröffentlichen</button>
+    </div>
+    <ul id="pubLog" class="log"></ul>
+    <div id="results" class="results" aria-live="polite"></div>
+    <h3>Herunterladen</h3>
+    <p class="hint">Alle ausgewählten Bilder und Videos plus die Texte für jede Plattform als ZIP-Datei – zum Archivieren oder um sie selbst hochzuladen. Einzelne Dateien lädst du über ⬇ an jeder Kachel herunter.</p>
+    <button type="button" id="btnZip">⬇ Alles als ZIP herunterladen</button>
+  </section>
+</main>
+
+<!-- Anzeige & Barrierefreiheit -->
+<dialog id="dlgDisplay" aria-labelledby="dlgDisplayTitle">
+  <form method="dialog" class="dlg">
+    <header><h2 id="dlgDisplayTitle">⚙️ Anzeige &amp; Barrierefreiheit</h2><button class="ghost" value="close" aria-label="Schließen">✕</button></header>
+    <p class="hint">Änderungen wirken sofort und werden in diesem Browser gespeichert.</p>
+    <div id="displayBody"></div>
+    <footer><button type="button" id="btnDisplayReset">Alles zurücksetzen</button><button class="primary" value="close">Fertig</button></footer>
+  </form>
+</dialog>
+
+<!-- Konten -->
+<dialog id="dlgSettings" aria-labelledby="dlgSettingsTitle">
+  <form method="dialog" class="dlg">
+    <header><h2 id="dlgSettingsTitle">🔑 Konten &amp; Dienste</h2><button class="ghost" value="close" aria-label="Schließen">✕</button></header>
+    <p class="hint">Alles wird nur lokal in <code>config.json</code> gespeichert. Leere Passwortfelder behalten den bisherigen Wert.</p>
+    <div id="settingsBody"></div>
+    <footer><button class="primary" id="btnSaveSettings" value="">Speichern</button></footer>
+  </form>
+</dialog>
+
+<dialog id="dlgProjects" aria-labelledby="dlgProjectsTitle">
+  <form method="dialog" class="dlg">
+    <header><h2 id="dlgProjectsTitle">🗂 Letzte Projekte</h2><button class="ghost" value="close" aria-label="Schließen">✕</button></header>
+    <ul id="projectList" class="plist"></ul>
+    <footer><button type="button" id="btnDeleteAll">🗑 Alle Daten löschen</button></footer>
+  </form>
+</dialog>
+
+<dialog id="dlgFeedback" aria-labelledby="dlgFeedbackTitle">
+  <form method="dialog" class="dlg" id="fbForm">
+    <header><h2 id="dlgFeedbackTitle">💬 Feedback</h2><button class="ghost" value="close" aria-label="Schließen">✕</button></header>
+    <p class="hint">Fehler gefunden, Idee, Problem mit der Barrierefreiheit? Es wird <b>nichts automatisch verschickt</b>. Du entscheidest, ob du es als GitHub-Issue, per E-Mail oder als kopierten Text weitergibst.</p>
+    <div class="field"><label for="fbType"><b>Art</b></label>
+      <select id="fbType"><option value="bug">🐞 Fehler</option><option value="idea">💡 Idee / Wunsch</option><option value="a11y">♿ Barrierefreiheit</option><option value="question">❓ Frage</option><option value="praise">💚 Lob</option></select></div>
+    <div class="field"><label for="fbTitle"><b>Kurzer Titel</b></label><input id="fbTitle" required maxlength="120" placeholder="z. B. Video-Export bricht ab"></div>
+    <div class="field"><label for="fbText"><b>Beschreibung</b></label><textarea id="fbText" rows="7" placeholder="Was hast du gemacht? Was ist passiert? Was hättest du erwartet?"></textarea></div>
+    <label class="check"><input type="checkbox" id="fbSys" checked> Technische Infos anhängen (Version, Browser, Bildschirmgröße, aktive Plattformen – <b>keine</b> Zugangsdaten, keine Inhalte)</label>
+    <details><summary>Vorschau, was mitgeschickt wird</summary><pre id="fbPreview" class="log" style="white-space:pre-wrap"></pre></details>
+    <footer>
+      <button type="button" id="fbCopy">📋 Text kopieren</button>
+      <button type="button" id="fbMail" class="hidden">✉️ Per E-Mail</button>
+      <button type="button" class="primary" id="fbGitHub">🐙 Auf GitHub melden</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="dlgView" aria-label="Vorschau"><form method="dialog"><button class="ghost close" aria-label="Vorschau schließen">✕</button><div id="viewBody"></div></form></dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+<script src="/static/studio.js"></script>
+<script src="/static/extras.js"></script>
+</body>
+</html>

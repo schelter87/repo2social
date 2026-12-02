@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 675px; }
+  body {
+    font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #f0f3f6;
+    background: radial-gradient(800px 500px at 100% 0%, {{ACCENT}}55 0%, transparent 60%),
+                radial-gradient(700px 500px at 0% 100%, #2f81f755 0%, transparent 60%), #0d1117;
+    display: grid; grid-template-columns: 1fr {{SHOT_COL}}; gap: 44px; padding: 56px; overflow: hidden;
+  }
+  .left { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .owner { display: flex; align-items: center; gap: 14px; font-size: 24px; color: #9da7b3; }
+  .owner img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid #30363d; }
+  .owner b { color: #f0f3f6; }
+  h1 { font-size: {{TITLE_SIZE}}px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em; word-break: break-word; }
+  .desc { font-size: 27px; line-height: 1.35; color: #c9d1d9; max-height: 148px; overflow: hidden; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { font-size: 21px; padding: 8px 16px; border-radius: 999px; background: #161b22; border: 2px solid #30363d; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: {{ACCENT}}; }
+  .spacer { flex: 1; }
+  .link { align-self: flex-start; font-size: 30px; font-weight: 700; padding: 14px 28px; border-radius: 999px; background: #f0f3f6; color: #0d1117; }
+  .shot { border-radius: 20px; overflow: hidden; border: 2px solid #30363d; background: #161b22 url("{{SCREENSHOT}}") top center / cover no-repeat; box-shadow: 0 24px 60px #0009; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="owner">{{AVATAR_IMG}}<span>{{OWNER_LINE}}</span></div>
+    <h1>{{NAME}}</h1>
+    <div class="desc">{{DESCRIPTION}}</div>
+    <div class="chips">{{CHIPS}}</div>
+    <div class="spacer"></div>
+    <div class="link" style="{{LINK_DISPLAY}}">🔗 {{SHORT_LINK}}</div>
+  </div>
+  {{SHOT_BLOCK}}
+</body>
+</html>

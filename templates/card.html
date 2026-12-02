@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: {{W}}px; height: {{H}}px; }
+  body {
+    font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #f0f3f6;
+    background:
+      radial-gradient(1200px 700px at 100% 0%, {{ACCENT}}55 0%, transparent 60%),
+      radial-gradient(900px 600px at 0% 100%, #2f81f755 0%, transparent 60%),
+      #0d1117;
+    display: flex; flex-direction: column;
+    padding: {{PAD_TOP}}px {{PAD}}px {{PAD_BOTTOM}}px;
+    gap: {{GAP}}px;
+    overflow: hidden;
+  }
+  .owner { display: flex; align-items: center; gap: 22px; font-size: 34px; color: #9da7b3; }
+  .owner img { width: 76px; height: 76px; border-radius: 50%; border: 3px solid #30363d; }
+  .owner b { color: #f0f3f6; font-weight: 600; }
+  h1 {
+    font-size: {{TITLE_SIZE}}px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em;
+    word-break: break-word;
+  }
+  .desc { font-size: {{DESC_SIZE}}px; line-height: 1.35; color: #c9d1d9; max-height: {{DESC_MAX}}px; overflow: hidden; }
+  .chips { display: flex; flex-wrap: wrap; gap: 16px; }
+  .chip {
+    font-size: 30px; padding: 12px 24px; border-radius: 999px;
+    background: #161b22; border: 2px solid #30363d; color: #e6edf3;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .dot { width: 20px; height: 20px; border-radius: 50%; background: {{ACCENT}}; }
+  .shot {
+    flex: 1; min-height: 0;
+    border-radius: 26px; overflow: hidden; border: 2px solid #30363d;
+    background: #161b22; box-shadow: 0 30px 80px #0009;
+    display: flex; flex-direction: column;
+  }
+  .bar { height: 52px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #1c2128; border-bottom: 2px solid #30363d; }
+  .bar i { width: 16px; height: 16px; border-radius: 50%; display: block; }
+  .bar span { margin-left: 18px; font-size: 22px; color: #9da7b3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shot .img { flex: 1; background-image: url("{{SCREENSHOT}}"); background-size: cover; background-position: top center; }
+  .link {
+    flex: none; align-self: center;
+    font-size: {{LINK_SIZE}}px; font-weight: 700;
+    padding: 22px 44px; border-radius: 999px;
+    background: #f0f3f6; color: #0d1117;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .hint { align-self: center; font-size: 28px; color: #9da7b3; margin-top: -{{GAP_HALF}}px; }
+</style>
+</head>
+<body>
+  <div class="owner">{{AVATAR_IMG}}<span>{{OWNER_LINE}}</span></div>
+  <h1>{{NAME}}</h1>
+  <div class="desc">{{DESCRIPTION}}</div>
+  <div class="chips">{{CHIPS}}</div>
+  {{SHOT_BLOCK}}
+  <div class="link" style="{{LINK_DISPLAY}}">🔗 {{SHORT_LINK}}</div>
+  <div class="hint">{{HINT}}</div>
+</body>
+</html>

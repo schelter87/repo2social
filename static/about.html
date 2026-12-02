@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Über repo2social</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/display.js"></script>
+<style>
+  .alayout { max-width: 1180px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 250px 1fr; gap: 24px; align-items: start; }
+  .toc { position: sticky; top: 80px; background: var(--panel); border: var(--bw) var(--bs) var(--line); border-radius: var(--radius); padding: 14px; max-height: calc(100vh - 100px); overflow: auto; }
+  .toc h2 { font-size: var(--t-m); margin: 0 0 8px; }
+  .toc ol { margin: 0; padding-left: 1.2em; } .toc li { margin: 4px 0; }
+  .toc a[aria-current] { font-weight: 700; }
+  .abar { background: var(--panel); border: var(--bw) var(--bs) var(--line); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 20px; }
+  .abar h1 { margin: 0 0 12px; font-size: calc(26px * var(--fs)); }
+  .abar .row { align-items: center; }
+  .asec { background: var(--panel); border: var(--bw) var(--bs) var(--line); border-radius: var(--radius); padding: 18px 24px; margin-bottom: 20px; }
+  .asec > h2 { margin-top: 0; font-size: var(--t-xl); }
+  .ablock { margin: 0 0 16px; }
+  .ablock h3 { font-size: var(--t-l); margin: 18px 0 8px; }
+  details.faq { border: var(--bw) var(--bs) var(--line); border-radius: var(--r2); padding: 0 14px; margin: 8px 0; background: var(--bg); }
+  details.faq > summary { cursor: pointer; padding: 10px 0; list-style-position: outside; }
+  details.faq > summary h3 { display: inline; font-size: var(--t-m); margin: 0; }
+  details.faq[open] > summary { border-bottom: var(--bw) var(--bs) var(--line); margin-bottom: 8px; }
+  .asec table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: var(--t-s); display: block; overflow-x: auto; }
+  .asec th, .asec td { border: var(--bw) var(--bs) var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  .asec th { background: var(--chip); }
+  .asec blockquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid var(--accent); background: var(--chip); border-radius: 0 var(--r1) var(--r1) 0; }
+  mark { background: #ffe066; color: #000; padding: 0 2px; border-radius: 2px; }
+  .hits { margin: 8px 0 0; padding-left: 1.2em; }
+  .lang-simple .asec p, .lang-simple .asec li { font-size: calc(17px * var(--fs)); line-height: calc(var(--lh) + .2); }
+  @media (max-width: 860px) { .alayout { grid-template-columns: 1fr; } .toc { position: static; max-height: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#acontent">Zum Inhalt springen</a>
+<header class="top">
+  <div class="brand"><span aria-hidden="true">🚀</span> <b>repo2social</b> <span class="muted" id="hdrSub">Über</span></div>
+  <nav aria-label="Werkzeuge">
+    <a class="navlink" href="/" id="lnkBack">← Zurück zur App</a>
+    <button type="button" class="btn-display" id="btnDisplay" aria-haspopup="dialog">⚙️ Anzeige</button>
+    <button type="button" id="btnTheme" aria-pressed="false">☀️ <span>Hell</span></button>
+    <div class="zoomgrp" role="group" aria-label="Zoom">
+      <button type="button" id="zoomOut" aria-label="Verkleinern">A−</button>
+      <button type="button" id="zoomReset" aria-label="Zoom zurücksetzen"><output id="zoomVal">100 %</output></button>
+      <button type="button" id="zoomIn" aria-label="Vergrößern">A+</button>
+    </div>
+  </nav>
+</header>
+
+<div class="alayout">
+  <nav class="toc" aria-labelledby="tocTitle"><h2 id="tocTitle">Inhalt</h2><ol id="toc"></ol></nav>
+  <main id="acontent" tabindex="-1">
+    <div class="abar">
+      <h1 id="aTitle">Über repo2social</h1>
+      <div class="row wrap">
+        <fieldset class="seg" style="border:0;padding:0;margin:0" id="langSet">
+          <legend class="sr-only" id="langLegend">Sprache</legend>
+          <label class="check"><input type="radio" name="alang" value="de"> Deutsch</label>
+          <label class="check"><input type="radio" name="alang" value="de-einfach"> Einfache Sprache</label>
+          <label class="check"><input type="radio" name="alang" value="en" lang="en"> English</label>
+        </fieldset>
+      </div>
+      <div class="row wrap" role="search">
+        <div class="field grow"><label for="aSearch" id="aSearchLbl">Hilfe durchsuchen</label>
+          <input type="search" id="aSearch" autocomplete="off" placeholder="z. B. Twitch, Datenschutz, Lizenz, Tastatur …"></div>
+        <div class="field"><label for="aScope" id="aScopeLbl">Bereich</label>
+          <select id="aScope"><option value="all">Alles</option><option value="faq">FAQ</option><option value="doc">Dokumentation</option></select></div>
+      </div>
+      <p id="aCount" class="small" role="status" aria-live="polite"></p>
+      <ol id="aHits" class="hits"></ol>
+    </div>
+    <div id="aBody"></div>
+  </main>
+</div>
+
+<dialog id="dlgDisplay" aria-labelledby="dlgDisplayTitle">
+  <form method="dialog" class="dlg">
+    <header><h2 id="dlgDisplayTitle">⚙️ Anzeige &amp; Barrierefreiheit</h2><button class="ghost" value="close" aria-label="Schließen">✕</button></header>
+    <div id="displayBody"></div>
+    <footer><button type="button" id="btnDisplayReset">Alles zurücksetzen</button><button class="primary" value="close">Fertig</button></footer>
+  </form>
+</dialog>
+<div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
+<script src="/static/about.js"></script>
+</body>
+</html>
