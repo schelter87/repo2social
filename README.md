@@ -104,6 +104,7 @@ Alles bleibt auf deinem Rechner (`config.json`, `data/`), bis du selbst etwas ve
 - Code: **MIT** (siehe `LICENSE`) – Copyright (c) 2026 [@schelter87](https://github.com/schelter87). Beim Weitergeben oder Forken den Copyright- und Lizenzhinweis mitliefern.
 - Dokumentation: **CC BY 4.0** – Namensnennung: schelter87
 - Schriften in `static/fonts`: **SIL Open Font License 1.1** (Lizenzdateien mitgeben)
+- Alle Hinweise: [`LICENSES.md`](LICENSES.md)
 
 Forks und Weiterentwicklungen sind ausdrücklich erwünscht, siehe `CONTRIBUTING.md`.
 
@@ -208,5 +209,6 @@ Everything stays on your computer (`config.json`, `data/`) until you publish, sh
 - Code: **MIT** (see `LICENSE`) – Copyright (c) 2026 [@schelter87](https://github.com/schelter87). Keep the copyright and license notice when you share or fork it.
 - Documentation: **CC BY 4.0** – attribution: schelter87
 - Fonts in `static/fonts`: **SIL Open Font License 1.1** (include the license files)
+- All notes: [`LICENSES.md`](LICENSES.md)
 
 Forks and further development are explicitly welcome, see `CONTRIBUTING.md`.
