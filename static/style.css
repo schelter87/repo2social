@@ -1,4 +1,4 @@
-/* repo2social · MIT-0
+/* repo2social · MIT · (c) 2026 schelter87
    Alles Einstellbare läuft über CSS-Variablen. Die Anzeige-Einstellungen (display.js) setzen sie am <html>-Element. */
 
 @font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }

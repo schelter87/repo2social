@@ -1,6 +1,6 @@
 # Mitmachen & Forken
 
-**Kurz:** Mach, was du willst. repo2social steht unter **MIT-0**. Du darfst es forken, verändern, umbenennen, verkaufen und weitergeben, **ohne** uns zu nennen. Rückfragen sind nicht nötig.
+**Kurz:** repo2social steht unter der **MIT-Lizenz**. Du darfst es forken, verändern, umbenennen, verkaufen und weitergeben, ohne vorher zu fragen. Einzige Bedingung: Der Hinweis **„Copyright (c) 2026 schelter87“** und der Lizenztext aus `LICENSE` bleiben in deiner Kopie erhalten. Schön ist außerdem ein kurzer Hinweis im README deines Forks, z. B. „Basiert auf repo2social von @schelter87“.
 
 Wenn du Änderungen zurückgeben möchtest, freuen wir uns über Pull Requests. Ein paar Wünsche dafür:
 

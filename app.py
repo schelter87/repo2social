@@ -2,7 +2,7 @@
 """repo2social – GitHub-Projekte als Beiträge auf Mastodon, Bluesky, Threads, Instagram & Co.
 
 Start:  python app.py      → öffnet http://localhost:8787
-Lizenz: MIT-0 (siehe LICENSE) – frei nutzbar, auch ohne Namensnennung
+Lizenz: MIT (siehe LICENSE) – Copyright (c) 2026 schelter87
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from platforms.base import Media
 ROOT = Path(__file__).resolve().parent
 DATA = config.DATA_DIR
 PORT = int(os.environ.get("PORT", "8787"))
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 ORIGINAL_REPO = os.environ.get("R2S_ORIGINAL_REPO", "schelter87/repo2social")   # Forks: hier das eigene Repo eintragen
 
 app = FastAPI(title="repo2social")

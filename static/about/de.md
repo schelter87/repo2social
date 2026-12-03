@@ -4,9 +4,9 @@
 
 Das Programm macht gut lesbare Screenshots, legt auf Wunsch Text auf Bilder, baut Kurzvideos im Hochformat, schreibt Vorschläge für die Beitragstexte und veröffentlicht alles auf den Plattformen, die du auswählst. Wo es keine Schnittstelle gibt (z. B. bei der Twitch-Story oder Xing), bekommst du ein fertiges Paket zum Hochladen von Hand.
 
-Das Programm läuft **auf deinem eigenen Rechner**. Es gibt keinen Server, kein Konto bei uns, keine Werbung und kein Tracking. Der Quelltext ist frei (MIT-0): Du darfst ihn benutzen, verändern und weitergeben, auch ohne uns zu nennen.
+Das Programm läuft **auf deinem eigenen Rechner**. Es gibt keinen Server, kein Konto bei uns, keine Werbung und kein Tracking. Der Quelltext ist frei (MIT-Lizenz): Du darfst ihn benutzen, verändern und weitergeben. Bitte nenne dabei den Urheber **schelter87**.
 
-> Version {{VERSION}} · Lizenz MIT-0 · Dokumentation CC0
+> Version {{VERSION}} · Lizenz MIT · Dokumentation CC BY 4.0 · © 2026 schelter87
 
 # Häufige Fragen (FAQ)
 
@@ -53,7 +53,7 @@ Nur für Videos (Umwandeln, Kurzvideos im Studio, Vorschaubilder). Ohne FFmpeg f
 Ja. Alle Knöpfe, Felder, Reiter, Bilder und der Farbwähler sind mit der Tastatur erreichbar. Unter **⚙️ Anzeige** findest du alle Tastenkürzel. Screenreader bekommen Ansagen, zum Beispiel wenn Screenshots fertig sind.
 
 ### Darf ich repo2social verändern und weitergeben?
-Ja, ausdrücklich. Die Lizenz MIT-0 erlaubt alles, auch kommerzielle Nutzung, **ohne** dass du uns nennen musst. Mehr dazu unter **Weitergeben & Forken**.
+Ja, ausdrücklich. Die MIT-Lizenz erlaubt alles, auch kommerzielle Nutzung. Einzige Bedingung: Der Hinweis „Copyright (c) 2026 schelter87“ und der Lizenztext bleiben erhalten. Mehr dazu unter **Weitergeben & Forken**.
 
 ### Ich habe einen Fehler gefunden. Was tun?
 Klicke oben auf **💬 Feedback**. Du kannst die Meldung als GitHub-Issue öffnen, per E-Mail schicken oder den Text kopieren. Es wird nichts automatisch verschickt.
@@ -269,16 +269,16 @@ Wer eine große Lösung zum Selbst-Hosten sucht: **Postiz** (AGPL-3.0) und **Mix
 
 # Weitergeben & Forken
 
-repo2social steht unter **MIT-0** (MIT No Attribution). Das heißt:
-- Du darfst den Code benutzen, kopieren, verändern, zusammenführen, veröffentlichen, verkaufen und unter eigenem Namen weiterentwickeln.
-- Du musst uns **nicht** nennen und keinen Lizenzhinweis mitliefern.
+repo2social steht unter der **MIT-Lizenz**, © 2026 **schelter87** (github.com/schelter87). Das heißt:
+- Du darfst den Code benutzen, kopieren, verändern, zusammenführen, veröffentlichen, verkaufen und weiterentwickeln, auch in eigenen Projekten.
+- **Bedingung:** Der Hinweis „Copyright (c) 2026 schelter87“ und der Lizenztext aus der Datei `LICENSE` müssen in jeder Kopie und jedem Fork erhalten bleiben.
 - Es gibt keine Gewährleistung.
 
-Diese Hilfe und die Dokumentation stehen unter **CC0 1.0**: frei verwendbar ohne Namensnennung.
+Diese Hilfe und die Dokumentation stehen unter **CC BY 4.0**: frei verwendbar, auch verändert, mit Namensnennung „schelter87“.
 
 **Ausnahme:** Die mitgelieferten Schriften stehen unter der SIL Open Font License. Wenn du die Schriftdateien weitergibst, gib ihre Lizenzdateien aus `static/fonts` mit.
 
-**Ausdrücklich erwünscht:** Forke das Projekt, baue neue Plattformen ein, übersetze es, mach es besser, ganz ohne Rückfrage. Wenn du magst, erzähl uns davon über Feedback. Pflicht ist es nicht.
+**Ausdrücklich erwünscht:** Forke das Projekt, baue neue Plattformen ein, übersetze es, mach es besser, ganz ohne Rückfrage. Ein kurzer Hinweis wie „Basiert auf repo2social von @schelter87“ in deinem README freut uns. Und wenn du magst, erzähl uns davon über Feedback.
 
 # Feedback
 
@@ -294,6 +294,9 @@ Wer einen Fork betreibt, trägt unter 🔑 Konten → Feedback-Kanal ein eigenes
 # Versionen
 
 ## {{VERSION}}
+- **Lizenz:** jetzt MIT mit Urhebernennung (© 2026 schelter87) statt MIT-0, Dokumentation CC BY 4.0 statt CC0
+
+## 0.5.0
 - **PeerTube:** Videos in deinen Kanal hochladen, mit Titel, Beschreibung, Schlagwörtern, Vorschaubild, Sichtbarkeit und Lizenz; große Dateien in Teilen
 
 ## 0.4

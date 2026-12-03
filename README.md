@@ -2,7 +2,7 @@
 
 🌐 **Webseite:** https://schelter87.github.io/repo2social/ · ⬇ **Download:** [neueste Version](../../releases/latest)
 
-**Projekte, Webseiten, Fotos und Videos auf vielen Plattformen gleichzeitig teilen** – mit lesbaren Screenshots, Bildern mit Text, Kurzvideos für Reels/TikTok/Shorts/Twitch-Storys und fertigen Texten. Läuft lokal auf deinem Rechner. Kein Tracking. **MIT-0**: frei nutzbar und forkbar, auch ohne Namensnennung.
+**Projekte, Webseiten, Fotos und Videos auf vielen Plattformen gleichzeitig teilen** – mit lesbaren Screenshots, Bildern mit Text, Kurzvideos für Reels/TikTok/Shorts/Twitch-Storys und fertigen Texten. Läuft lokal auf deinem Rechner. Kein Tracking. **MIT-Lizenz**: frei nutzbar und forkbar – bitte mit Nennung von [@schelter87](https://github.com/schelter87).
 
 > Die vollständige, durchsuchbare Hilfe (FAQ, Dokumentation, Datenschutz, Lizenzen) steckt in der App unter **ℹ️ Über**: auf Deutsch, in einfacher Sprache und auf Englisch. Die Dateien liegen in `static/about/`.
 
@@ -101,8 +101,8 @@ Deine Zugangsdaten werden nur auf deinem Rechner in der Datei `config.json` gesp
 Alles bleibt auf deinem Rechner (`config.json`, `data/`), bis du selbst etwas veröffentlichst, kürzt oder abschickst. Details: **ℹ️ Über → Datenschutz**.
 
 ## Lizenz
-- Code: **MIT-0** (siehe `LICENSE`) – keine Namensnennung nötig
-- Dokumentation: **CC0 1.0**
+- Code: **MIT** (siehe `LICENSE`) – Copyright (c) 2026 [@schelter87](https://github.com/schelter87). Beim Weitergeben oder Forken den Copyright- und Lizenzhinweis mitliefern.
+- Dokumentation: **CC BY 4.0** – Namensnennung: schelter87
 - Schriften in `static/fonts`: **SIL Open Font License 1.1** (Lizenzdateien mitgeben)
 
 Forks und Weiterentwicklungen sind ausdrücklich erwünscht, siehe `CONTRIBUTING.md`.
@@ -113,7 +113,7 @@ Forks und Weiterentwicklungen sind ausdrücklich erwünscht, siehe `CONTRIBUTING
 
 🌐 **Website:** https://schelter87.github.io/repo2social/en/ · ⬇ **Download:** [latest release](../../releases/latest)
 
-**Share projects, websites, photos and videos on many platforms at once** – with readable screenshots, images with text, short videos for Reels/TikTok/Shorts/Twitch Stories and ready-made post texts. Runs locally on your computer. No tracking. **MIT-0**: free to use and fork, no attribution required.
+**Share projects, websites, photos and videos on many platforms at once** – with readable screenshots, images with text, short videos for Reels/TikTok/Shorts/Twitch Stories and ready-made post texts. Runs locally on your computer. No tracking. **MIT license**: free to use and fork – please credit [@schelter87](https://github.com/schelter87).
 
 > The full, searchable help (FAQ, documentation, privacy, licenses) is built into the app under **ℹ️ Über / About** – in German, plain German and English. The files are in `static/about/`.
 
@@ -205,8 +205,8 @@ Your credentials are stored only on your computer in the file `config.json`. Nev
 Everything stays on your computer (`config.json`, `data/`) until you publish, shorten a link or send something yourself. Details: **ℹ️ About → Privacy**.
 
 ## License
-- Code: **MIT-0** (see `LICENSE`) – no attribution required
-- Documentation: **CC0 1.0**
+- Code: **MIT** (see `LICENSE`) – Copyright (c) 2026 [@schelter87](https://github.com/schelter87). Keep the copyright and license notice when you share or fork it.
+- Documentation: **CC BY 4.0** – attribution: schelter87
 - Fonts in `static/fonts`: **SIL Open Font License 1.1** (include the license files)
 
 Forks and further development are explicitly welcome, see `CONTRIBUTING.md`.

@@ -1,4 +1,4 @@
-// repo2social · Hilfe „Über“ / „About“ – Markdown-Anzeige mit Volltextsuche · MIT-0
+// repo2social · Hilfe „Über“ / „About“ – Markdown-Anzeige mit Volltextsuche · MIT · (c) 2026 schelter87
 (() => {
 "use strict";
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];

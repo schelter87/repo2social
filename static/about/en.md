@@ -4,9 +4,9 @@
 
 It takes readable screenshots, can put text on images, builds vertical short videos, drafts the post texts and publishes everything to the platforms you choose. Where there is no API (e.g. Twitch Stories or Xing), you get a ready-made package to upload by hand.
 
-The app runs **on your own computer**. There is no server, no account with us, no ads and no tracking. The source code is free (MIT-0): you may use, change and share it, even without mentioning us.
+The app runs **on your own computer**. There is no server, no account with us, no ads and no tracking. The source code is free (MIT license): you may use, change and share it. Please credit the author **schelter87**.
 
-> Version {{VERSION}} · License MIT-0 · Documentation CC0
+> Version {{VERSION}} · License MIT · Documentation CC BY 4.0 · © 2026 schelter87
 
 # FAQ
 
@@ -53,7 +53,7 @@ Only for videos (conversion, Studio videos, thumbnails). Screenshots, images and
 Yes. All buttons, fields, tabs, images and the colour picker are keyboard accessible. **⚙️ Display** lists all shortcuts. Screen readers get announcements, for example when screenshots are done.
 
 ### May I change and redistribute repo2social?
-Yes, explicitly. The MIT-0 license allows everything, including commercial use, **without** having to credit us. See **Sharing & forking**.
+Yes, explicitly. The MIT license allows everything, including commercial use. The only condition: keep the notice "Copyright (c) 2026 schelter87" and the license text. See **Sharing & forking**.
 
 ### I found a bug. What now?
 Click **💬 Feedback** at the top. You can open it as a GitHub issue, send it by email or copy the text. Nothing is sent automatically.
@@ -214,13 +214,13 @@ Font license files are in `static/fonts`. Open-source platforms: Mastodon, Pixel
 
 # Sharing & forking
 
-repo2social is licensed under **MIT-0** (MIT No Attribution): you may use, copy, modify, merge, publish, sell and develop it further under your own name. You do **not** have to credit us or include a license notice. There is no warranty.
+repo2social is licensed under the **MIT license**, © 2026 **schelter87** (github.com/schelter87): you may use, copy, modify, merge, publish, sell and develop it further, also in your own projects. **Condition:** keep the notice "Copyright (c) 2026 schelter87" and the license text from `LICENSE` in every copy and fork. There is no warranty.
 
-This help and the documentation are **CC0 1.0** – free to use without attribution.
+This help and the documentation are **CC BY 4.0** – free to use and adapt with attribution to "schelter87".
 
 **Exception:** the bundled fonts are under the SIL Open Font License. If you redistribute the font files, include their license files from `static/fonts`.
 
-**Explicitly welcome:** fork it, add platforms, translate it, make it better, no need to ask. If you like, tell us via Feedback. It is not required.
+**Explicitly welcome:** fork it, add platforms, translate it, make it better, no need to ask. A short note such as "Based on repo2social by @schelter87" in your README is appreciated. And if you like, tell us via Feedback.
 
 # Feedback
 
@@ -229,6 +229,9 @@ Click **💬 Feedback** at the top. Choose the type (bug, idea, accessibility, q
 # Versions
 
 ## {{VERSION}}
+- **License:** now MIT with attribution (© 2026 schelter87) instead of MIT-0; documentation CC BY 4.0 instead of CC0
+
+## 0.5.0
 - **PeerTube:** upload videos to your channel with title, description, tags, thumbnail, privacy and license; large files in chunks
 
 ## 0.4

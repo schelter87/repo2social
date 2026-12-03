@@ -1,4 +1,4 @@
-// repo2social · Freier Beitrag (ohne GitHub) + Feedback · MIT-0
+// repo2social · Freier Beitrag (ohne GitHub) + Feedback · MIT · (c) 2026 schelter87
 
 // ============================================================ Modus: GitHub oder frei
 function setMode(mode) {

@@ -1,4 +1,4 @@
-// repo2social – Oberfläche (Vanilla JS, keine Abhängigkeiten) · MIT-0
+// repo2social – Oberfläche (Vanilla JS, keine Abhängigkeiten) · MIT · (c) 2026 schelter87
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

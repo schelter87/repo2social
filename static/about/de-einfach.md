@@ -84,7 +84,9 @@ Die erste Zeile von deinem Text wird der Titel.
 ### Darf ich das Programm verändern?
 Ja.
 Du darfst es verändern und weitergeben.
-Du musst uns nicht nennen.
+Aber bitte nenne den Namen **schelter87**.
+Der Name steht in der Datei `LICENSE`.
+Diese Datei muss immer dabei bleiben.
 
 ### Ich habe einen Fehler gefunden.
 Klicke oben auf **💬 Feedback**.
@@ -200,11 +202,15 @@ Du darfst das Programm:
 - weitergeben
 - verkaufen
 
-Du musst uns **nicht** nennen.
-Wir freuen uns, wenn du es besser machst.
+Dabei gilt eine Regel:
+Der Name **schelter87** muss genannt werden.
+Er steht in der Datei `LICENSE`.
+Gib diese Datei immer mit.
 
-Nur die Schriften haben eine eigene Lizenz.
-Wenn du die Schriften weitergibst, gib auch die Lizenz-Dateien mit.
+Wir freuen uns, wenn du das Programm besser machst.
+
+Die Schriften haben eine eigene Lizenz.
+Wenn du die Schriften weitergibst, gib auch ihre Lizenz-Dateien mit.
 
 # Feedback
 

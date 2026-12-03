@@ -1,4 +1,4 @@
-// repo2social · Anzeige-Einstellungen & Barrierefreiheit · MIT-0
+// repo2social · Anzeige-Einstellungen & Barrierefreiheit · MIT · (c) 2026 schelter87
 // Wird im <head> geladen, damit Farben/Zoom schon vor dem ersten Zeichnen gelten (kein Flackern).
 (() => {
 "use strict";

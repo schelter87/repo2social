@@ -1,4 +1,4 @@
-// repo2social · Studio: Text auf Bilder & Kurzvideos · MIT-0
+// repo2social · Studio: Text auf Bilder & Kurzvideos · MIT · (c) 2026 schelter87
 const ST = { data: null, built: null };
 const stKey = () => "studio-" + S.project.id;
 const SAFE_ZONES = { "9:16": [230, 330], "4:5": [70, 70], "1:1": [70, 70], "16:9": [60, 60] };
