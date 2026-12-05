@@ -27,6 +27,17 @@ Nein. Das Programm ist kostenlos.
 Nur eine Plattform kostet Geld: X (früher Twitter).
 Dort bezahlst du für jeden Beitrag.
 
+### Geht das auch ohne Installieren?
+Ja. Es gibt eine kleine Version im Browser.
+Sie heißt **repo2social Lite**.
+Die Adresse ist: [https://schelter87.github.io/repo2social/lite/](https://schelter87.github.io/repo2social/lite/)
+Du musst nichts installieren.
+Die kleine Version kann weniger:
+- Sie macht keine Videos.
+- Bildschirmfotos machst du selbst mit einem Knopf.
+- Direkt posten geht nur bei Mastodon, Bluesky, Misskey und Lemmy.
+- Bei den anderen Plattformen kopierst du den Text.
+
 ### Brauche ich GitHub?
 Nein.
 Wähle am Anfang: „Etwas anderes (ohne GitHub)“.
@@ -95,6 +106,21 @@ Das Programm schickt nichts von allein.
 Du entscheidest, ob du es abschickst.
 
 # Anleitung
+
+## Die kleine Version im Browser
+Öffne [https://schelter87.github.io/repo2social/lite/](https://schelter87.github.io/repo2social/lite/).
+Es gibt dort 6 Schritte:
+1. Wähle ein Projekt. Oder schreibe einen Titel.
+2. Schau dir die Webseite an. Mach ein Bildschirmfoto.
+3. Füge Bilder hinzu. Schreib dazu, was man sieht.
+4. Schreib Text auf ein Bild. Das ist freiwillig.
+5. Lies die Texte. Ändere sie, wenn du willst.
+6. Klick auf „Veröffentlichen“. Oder lade alles als ZIP herunter.
+
+Deine Passwörter bleiben nur im Browser.
+Wenn du den Tab schließt, sind sie weg.
+Außer du setzt das Häkchen bei „merken“.
+Mach das nur an deinem eigenen Gerät.
 
 ## So startest du das Programm
 1. Installiere **Python**. Das ist eine Programmiersprache. Du bekommst sie auf python.org.

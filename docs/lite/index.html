@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data:; font-src 'self'; connect-src https: blob:; frame-src https: http:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>repo2social Lite – Beiträge für Mastodon, Bluesky &amp; Co. direkt im Browser</title>
+<meta name="description" content="repo2social Lite: kostenlos, ohne Installation und ohne Tracking. GitHub-Projekte, Fotos und Webseiten anschauen, Bilder mit Text gestalten und auf Mastodon, Bluesky, Misskey, Lemmy &amp; 16 weiteren Plattformen teilen.">
+<link rel="canonical" href="https://schelter87.github.io/repo2social/lite/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="repo2social Lite – direkt im Browser">
+<meta property="og:description" content="Ohne Installation: Projekte, Fotos und Webseiten barrierearm auf Mastodon, Bluesky, Misskey, Lemmy &amp; Co. teilen.">
+<meta property="og:url" content="https://schelter87.github.io/repo2social/lite/">
+<meta property="og:image" content="https://schelter87.github.io/repo2social/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<!-- repo2social Lite · eine einzige Datei, keine externen Bibliotheken · MIT · (c) 2026 schelter87 · https://github.com/schelter87/repo2social -->
+<style>
+/* repo2social · MIT · (c) 2026 schelter87
+   Alles Einstellbare läuft über CSS-Variablen. Die Anzeige-Einstellungen (display.js) setzen sie am <html>-Element. */
+
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Lexend"; src: url(../fonts/lexend-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lexend"; src: url(../fonts/lexend-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url(../fonts/opendyslexic-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url(../fonts/opendyslexic-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Hell (Standard) */
+  --bg: #f6f7f9; --panel: #ffffff; --chip: #eceff3; --text: #1b1f24; --muted: #59616b; --line: #c9ced6;
+  --accent: #4b4bc8; --accent-2: #3a3aa8; --on-accent: #ffffff; --focus: #0a66ff;
+  --good: #116329; --ok: #7d4e00; --bad: #b3141f; --good-bg: #dafbe1; --ok-bg: #fff4c2; --bad-bg: #ffebe9;
+  /* Einstellbar */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs: 1; --lh: 1.5; --ls: 0em; --ws: 0em;
+  --bw: 1px; --bs: solid; --radius: 12px; --fw: 3px; --target: 36px;
+  --r1: calc(var(--radius) * .66); --r2: calc(var(--radius) * .83);
+  --t-xs: calc(12px * var(--fs)); --t-s: calc(13.5px * var(--fs)); --t-m: calc(15px * var(--fs));
+  --t-l: calc(17px * var(--fs)); --t-xl: calc(20px * var(--fs));
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117; --panel: #161b22; --chip: #232a33; --text: #e6edf3; --muted: #a1aab4; --line: #3d444d;
+  --accent: #9a9aff; --accent-2: #b4b4ff; --on-accent: #0d1117; --focus: #58a6ff;
+  --good: #56d364; --ok: #e3b341; --bad: #ff7b72; --good-bg: #12261e; --ok-bg: #2b2111; --bad-bg: #321619;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 80px; }
+body { margin: 0; font-family: var(--font); font-size: var(--t-m); line-height: var(--lh); letter-spacing: var(--ls); word-spacing: var(--ws);
+  background: var(--bg); color: var(--text); }
+a { color: var(--accent); }
+:root.u-links a { text-decoration: underline; text-underline-offset: 2px; }
+code { background: var(--chip); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+h1, h2, h3 { line-height: 1.25; }
+
+/* ---------- Fokus: immer gut sichtbar ---------- */
+:focus-visible { outline: var(--fw) solid var(--focus) !important; outline-offset: 2px !important; box-shadow: 0 0 0 calc(var(--fw) + 2px) var(--bg) !important; }
+.skip { position: absolute; left: 12px; top: -100px; z-index: 100; background: var(--accent); color: var(--on-accent); padding: 10px 16px; border-radius: var(--r1); font-weight: 700; }
+.skip:focus { top: 10px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Kopfzeile ---------- */
+.top { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center;
+  padding: 8px 20px; background: var(--panel); border-bottom: var(--bw) var(--bs) var(--line); }
+.brand { font-size: var(--t-l); }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.zoomgrp { display: inline-flex; align-items: center; border: var(--bw) var(--bs) var(--line); border-radius: var(--r1); overflow: hidden; }
+.zoomgrp button { border: 0; border-radius: 0; min-width: 40px; }
+.zoomgrp output { padding: 0 6px; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--t-s); }
+.btn-display { font-weight: 700; border-color: var(--accent) !important; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 80px; display: flex; flex-direction: column; gap: 20px; }
+.step { background: var(--panel); border: var(--bw) var(--bs) var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.step h2 { margin: 0 0 14px; font-size: var(--t-xl); display: flex; align-items: center; gap: 10px; }
+.step h2:focus { outline: none; }
+.step h3 { margin: 22px 0 10px; font-size: var(--t-m); }
+.num { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: .8em; flex: none; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); } .small { font-size: var(--t-s); font-weight: normal; }
+.hint { color: var(--muted); font-size: var(--t-s); margin: 6px 0 12px; }
+.row { display: flex; gap: 10px; align-items: flex-end; margin: 10px 0; } .row.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 220px; }
+
+/* ---------- Formularelemente ---------- */
+input, select, textarea { font: inherit; letter-spacing: inherit; word-spacing: inherit; color: var(--text); background: var(--bg);
+  border: var(--bw) var(--bs) var(--line); border-radius: var(--r1); padding: 8px 11px; width: 100%; min-height: var(--target); }
+input[type=checkbox], input[type=radio] { width: auto; min-height: 0; accent-color: var(--accent); transform: scale(calc(1.15 * var(--fs))); }
+input[type=range] { padding: 0; accent-color: var(--accent); border: 0; background: transparent; }
+#scanForm input { flex: 1; }
+button { font: inherit; letter-spacing: inherit; cursor: pointer; border-radius: var(--r1); padding: 7px 14px; min-height: var(--target);
+  border: var(--bw) var(--bs) var(--line); background: var(--panel); color: var(--text); white-space: nowrap; }
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+button.primary:hover { background: var(--accent-2); }
+button.ghost { background: transparent; }
+button.big { padding: 11px 22px; font-size: var(--t-l); }
+button.small { padding: 3px 10px; font-size: var(--t-s); min-height: calc(var(--target) * .8); }
+button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: var(--t-s); color: var(--muted); }
+.pill { padding: 8px 14px; border-radius: 999px; background: var(--chip); color: var(--text); font-weight: 700; }
+.check { display: flex; gap: 10px; align-items: center; margin: 10px 0; cursor: pointer; }
+:root.big-targets { --target: 48px; }
+:root.strong-borders .tile, :root.strong-borders .repo, :root.strong-borders .plat, :root.strong-borders .tbox { border-width: max(var(--bw), 2px); }
+
+/* ---------- Schritt 1: Quellen ---------- */
+.repos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; padding: 0; list-style: none; }
+.repo { width: 100%; text-align: left; white-space: normal; border: var(--bw) var(--bs) var(--line); border-radius: var(--r2); padding: 12px 14px; background: var(--bg); }
+.repo b { display: block; } .repo p { margin: 4px 0 8px; color: var(--muted); font-size: var(--t-s); }
+.badge { display: inline-block; font-size: var(--t-xs); padding: 2px 8px; border-radius: 999px; background: var(--chip); margin: 2px 4px 2px 0; white-space: nowrap; }
+.badge.good { background: var(--good-bg); color: var(--good); } .badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.repohead { display: flex; gap: 14px; align-items: center; margin: 16px 0 6px; }
+.repohead img { width: 48px; height: 48px; border-radius: 50%; }
+fieldset.srcpick { border: var(--bw) var(--bs) var(--line); border-radius: var(--r2); padding: 0; margin: 16px 0; overflow: hidden; }
+fieldset.srcpick legend { padding: 0 8px; margin-left: 12px; font-weight: 700; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 0; border-bottom: var(--bw) var(--bs) var(--line); background: var(--bg); }
+.tabs [role=tab] { border-bottom: 0; border-radius: var(--r1) var(--r1) 0 0; margin-bottom: calc(var(--bw) * -1); background: transparent; }
+.tabs [role=tab][aria-selected=true] { background: var(--panel); border-color: var(--line); border-bottom: var(--bw) var(--bs) var(--panel); font-weight: 700; }
+.tabs [role=tab] .count { font-size: var(--t-xs); background: var(--chip); border-radius: 999px; padding: 0 7px; margin-left: 4px; }
+[role=tabpanel] { padding: 14px 16px; }
+.srcrows { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.srcrows li { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 10px; border: var(--bw) var(--bs) var(--line); border-radius: var(--r1); background: var(--bg); }
+.srcrows li .grow { min-width: 160px; }
+.srcrows li select { width: auto; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 10px; }
+.crumbs button { padding: 2px 8px; min-height: 0; }
+.queue { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+.queue li { display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: var(--r1); background: var(--chip); }
+.queue li span.grow { overflow-wrap: anywhere; }
+
+/* ---------- Fortschritt ---------- */
+.progress { height: 6px; background: var(--chip); border-radius: 3px; overflow: hidden; }
+.progress .bar { height: 100%; width: 30%; background: var(--accent); animation: slide 1.3s infinite ease-in-out; }
+@keyframes slide { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
+.log { list-style: none; padding: 0; margin: 10px 0 0; font-family: ui-monospace, monospace; font-size: var(--t-s); color: var(--muted); max-height: 220px; overflow: auto; }
+
+/* ---------- Medien ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button { border-radius: 999px; padding: 4px 12px; font-size: var(--t-s); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+.tile { position: relative; border: max(2px, var(--bw)) var(--bs) var(--line); border-radius: var(--r2); overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+.tile.sel { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.tile .thumbbtn { padding: 0; border: 0; border-radius: 0; display: block; position: relative; background: #0d1117; cursor: zoom-in; min-height: 0; width: 100%; }
+.tile .thumbbtn img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; }
+.tile.card .thumbbtn img { object-fit: contain; }
+.tile .play { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; color: #fff; text-shadow: 0 2px 8px #000; pointer-events: none; }
+.tile .meta { padding: 8px 10px; font-size: var(--t-s); display: flex; flex-direction: column; gap: 4px; }
+.tile .meta b { font-size: var(--t-s); }
+.tile .acts { display: flex; gap: 4px; padding: 0 8px 8px; flex-wrap: wrap; }
+.tile .pick { position: absolute; top: 8px; left: 8px; z-index: 2; min-height: 0; width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  border: 2px solid #fff; background: #000a; color: #fff; font-weight: 700; display: grid; place-items: center; }
+.tile .pick[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.drop { display: block; border: max(2px, var(--bw)) dashed var(--line); border-radius: var(--radius); padding: 26px; text-align: center; margin-bottom: 14px; }
+.drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.selection { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.selection li { display: grid; grid-template-columns: 30px 70px 1fr auto; gap: 12px; align-items: center; padding: 8px; border: var(--bw) var(--bs) var(--line); border-radius: var(--r2); background: var(--bg); }
+.selection li .n { font-weight: 700; text-align: center; color: var(--muted); }
+.selection li img { width: 70px; height: 70px; border-radius: 6px; object-fit: cover; background: #0d1117; }
+.selection li .lbl { font-size: var(--t-xs); color: var(--muted); margin-bottom: 4px; }
+.selection .btns { display: flex; gap: 4px; }
+
+/* ---------- Texte & Plattformen ---------- */
+.texts { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; margin-top: 10px; }
+.tbox { border: var(--bw) var(--bs) var(--line); border-radius: var(--r2); padding: 10px 12px; background: var(--bg); }
+.tbox .head { display: flex; justify-content: space-between; font-size: var(--t-s); margin-bottom: 6px; }
+.tbox textarea { min-height: 150px; resize: vertical; background: var(--panel); }
+.cnt.over { color: var(--bad); font-weight: 700; }
+.plats { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+.plat { border: var(--bw) var(--bs) var(--line); border-radius: var(--r2); padding: 12px 14px; background: var(--bg); display: flex; flex-direction: column; gap: 6px; }
+.plat.on { border-color: var(--accent); }
+.plat.off .pname { color: var(--muted); }
+.plat label { display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; }
+.plat .info { font-size: var(--t-xs); color: var(--muted); }
+.plat .warn { font-size: var(--t-xs); color: var(--ok); }
+.results { display: grid; gap: 8px; margin-top: 10px; }
+.res { padding: 10px 14px; border-radius: var(--r2); border: var(--bw) var(--bs) var(--line); }
+.res.ok { background: var(--good-bg); border-color: var(--good); } .res.fail { background: var(--bad-bg); border-color: var(--bad); }
+.res a { color: inherit; font-weight: 700; }
+
+/* ---------- Dialoge ---------- */
+dialog { border: var(--bw) var(--bs) var(--line); border-radius: var(--radius); padding: 0; background: var(--panel); color: var(--text); max-width: min(860px, 95vw); width: 100%; }
+dialog::backdrop { background: #0009; }
+.dlg { padding: 18px 22px; max-height: 88vh; overflow: auto; }
+.dlg > header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.dlg h2 { margin: 0; font-size: var(--t-xl); }
+.dlg footer { position: sticky; bottom: -18px; background: var(--panel); padding: 12px 0; display: flex; gap: 8px; justify-content: flex-end; border-top: var(--bw) var(--bs) var(--line); }
+.sgroup { border: var(--bw) var(--bs) var(--line); border-radius: var(--r2); padding: 12px 14px; margin: 10px 0; }
+.sgroup summary { cursor: pointer; font-weight: 700; }
+.sgroup .f { margin: 10px 0; }
+.sgroup .f label { font-size: var(--t-s); font-weight: 700; display: block; margin-bottom: 3px; }
+.sgroup .f .h { font-size: var(--t-xs); color: var(--muted); margin-top: 3px; }
+.plist { list-style: none; padding: 0; } .plist li { padding: 10px; border-bottom: var(--bw) var(--bs) var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#dlgView { max-width: 95vw; width: auto; background: #000; }
+#dlgView .close { position: absolute; right: 8px; top: 8px; color: #fff; background: #000a; }
+#viewBody img, #viewBody video { display: block; max-width: 92vw; max-height: 86vh; }
+
+/* Anzeige-Einstellungen: Seitenleiste rechts, Seite bleibt sichtbar (Live-Vorschau) */
+#dlgDisplay { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; max-width: min(520px, 100vw); border-radius: 0; border-width: 0 0 0 var(--bw); }
+#dlgDisplay::backdrop { background: #0003; }
+#dlgDisplay .dlg { max-height: 100vh; height: 100%; }
+.dsec { border-top: var(--bw) var(--bs) var(--line); padding: 14px 0 6px; }
+.dsec h3 { margin: 0 0 10px; font-size: var(--t-l); }
+.dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.dgrid .full { grid-column: 1 / -1; }
+.rng { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; font-size: var(--t-s); }
+.rng label { grid-column: 1 / -1; font-weight: 700; }
+.rng output { font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.presets button { white-space: normal; overflow-wrap: anywhere; hyphens: auto; text-align: left; display: flex; gap: 8px; align-items: center; }
+.presets .sw2 { width: 28px; height: 28px; border-radius: 6px; flex: none; border: 2px solid; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.fontpick { display: grid; gap: 6px; }
+.fontpick label { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: var(--bw) var(--bs) var(--line); border-radius: var(--r1); cursor: pointer; }
+.fontpick label:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.fontpick .sample { font-size: var(--t-l); }
+.fontpick .avail { margin-left: auto; font-size: var(--t-xs); color: var(--muted); }
+.contrast { display: grid; gap: 4px; font-size: var(--t-s); }
+.contrast div { display: flex; justify-content: space-between; gap: 8px; }
+.keys { font-size: var(--t-s); display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+.keys dt kbd, kbd { font-family: ui-monospace, monospace; font-size: .9em; padding: 1px 6px; border: var(--bw) solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--bg); }
+
+/* Farbzeile + Farbwähler */
+.colorrow { border: var(--bw) var(--bs) var(--line); border-radius: var(--r1); margin: 6px 0; }
+.colorrow > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 8px 10px; cursor: pointer; min-height: var(--target); }
+.colorrow > summary::-webkit-details-marker { display: none; }
+.colorrow > summary::after { content: "▸"; margin-left: auto; color: var(--muted); }
+.colorrow[open] > summary::after { content: "▾"; }
+.colorrow .sw { width: 26px; height: 26px; border-radius: 6px; border: 2px solid var(--text); flex: none; }
+.colorrow code { font-size: var(--t-xs); }
+.colorrow .body { padding: 0 10px 12px; }
+.cp { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(170px, 1fr); gap: 12px; }
+.cp-sv { position: relative; aspect-ratio: 1; border-radius: var(--r1); cursor: crosshair; touch-action: none; border: var(--bw) solid var(--line);
+  background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent); }
+.cp-dot { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #000, inset 0 0 0 1px #000; pointer-events: none; }
+.cp-side { display: flex; flex-direction: column; gap: 8px; font-size: var(--t-s); }
+.cp-hue { -webkit-appearance: none; appearance: none; height: 22px; border-radius: 11px; min-height: 0;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00) !important; border: var(--bw) solid var(--line) !important; }
+.cp-hue::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #000; }
+.cp-hue::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #000; }
+.cp-prev { display: flex; height: 34px; border-radius: var(--r1); overflow: hidden; border: var(--bw) solid var(--line); }
+.cp-prev span { flex: 1; display: grid; place-items: center; font-size: var(--t-xs); }
+.cp-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cp-fields label { display: flex; flex-direction: column; gap: 2px; font-weight: 700; }
+.cp-fields .wide { grid-column: 1 / -1; }
+.cp-fields input { padding: 4px 6px; min-height: 30px; font-variant-numeric: tabular-nums; }
+.cp-sw { display: flex; flex-wrap: wrap; gap: 4px; }
+.cp-sw button { width: 26px; height: 26px; min-height: 0; padding: 0; border-radius: 6px; border: 2px solid var(--line); }
+.cp-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+
+#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: var(--r2); opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 200; max-width: 90vw; }
+#toast.show { opacity: 1; }
+
+/* Bewegung reduzieren */
+:root.reduce-motion *, :root.reduce-motion *::before, :root.reduce-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+:root.reduce-motion .progress .bar { width: 100%; opacity: .6; }
+@media (max-width: 640px) { .cp, .dgrid { grid-template-columns: 1fr; } .selection li { grid-template-columns: 24px 56px 1fr; } .selection .btns { grid-column: 1 / -1; } }
+
+/* ---------- Links als Knöpfe, Modus-Wahl ---------- */
+.btnlike, .navlink { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); padding: 7px 14px; border-radius: var(--r1);
+  border: var(--bw) var(--bs) var(--line); background: var(--panel); color: var(--text); text-decoration: none; white-space: nowrap; }
+.btnlike.small { min-height: calc(var(--target) * .8); padding: 3px 10px; font-size: var(--t-s); }
+.btnlike:hover, .navlink:hover { border-color: var(--accent); }
+.modepick { flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.modepick .check { margin: 4px 0; }
+
+/* ---------- Studio ---------- */
+.stgrid { display: grid; grid-template-columns: 1fr minmax(220px, 300px); gap: 20px; align-items: start; }
+.stpv-wrap { margin: 0; position: sticky; top: 80px; }
+.stpv { --pvw: 100%; position: relative; width: 100%; overflow: hidden; border-radius: var(--r2); background: #0d1117; border: var(--bw) var(--bs) var(--line); container-type: inline-size; }
+.stpv { --pvw: 100cqw; }
+.stpv img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stpv img.bg { object-fit: cover; filter: blur(14px) brightness(.6); transform: scale(1.1); }
+.stpv img.fg.blur { object-fit: contain; }
+.stpv img.fg.cover { object-fit: cover; object-position: 50% 30%; }
+.stpv .lay { position: absolute; display: flex; flex-direction: column; align-items: stretch; }
+.stpv .t { line-height: 1.2; padding: .35em .55em; overflow-wrap: anywhere; }
+.stpv .stempty { display: grid; place-items: center; height: 100%; color: #8b949e; aspect-ratio: 9/16; }
+.stslides li { grid-template-columns: 30px 70px 1fr auto; }
+.stslides li.cur { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+.stslides textarea { min-height: 0; }
+.stslides select, .stslides input[type=number] { width: auto; min-height: 30px; padding: 3px 6px; }
+@media (max-width: 760px) { .stgrid { grid-template-columns: 1fr; } .stpv-wrap { position: static; max-width: 280px; } }
+
+/* ---------- Lite-Ergänzungen ---------- */
+.pill-lite { display: inline-block; font-size: var(--t-xs); font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); vertical-align: middle; }
+.lite-note { border: var(--bw) var(--bs) var(--accent); border-radius: var(--radius); padding: 14px 20px; background: var(--panel); }
+.lite-note h2 { margin: 0 0 6px; font-size: var(--t-l); }
+.lite-note p { margin: 4px 0; }
+.lite-note summary { cursor: pointer; font-weight: 700; margin-top: 6px; }
+.lite-note .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+.lite-note h3 { margin: 10px 0 4px; font-size: var(--t-m); }
+.lite-note ul { margin: 0; padding-left: 1.2em; }
+.foot { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; font-size: var(--t-s); color: var(--muted); }
+textarea { resize: vertical; }
+.srclist { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+.srclist li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 10px; border: var(--bw) var(--bs) var(--line); border-radius: var(--r1); background: var(--bg); }
+.srclist li.cur { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+.srclist li .grow { overflow-wrap: anywhere; min-width: 160px; }
+.pvbox { position: relative; width: 100%; overflow: hidden; border: max(2px, var(--bw)) var(--bs) var(--line); border-radius: var(--r2); background: #fff; }
+.pvscale { transform-origin: 0 0; }
+.pvscale iframe { display: block; border: 0; background: #fff; }
+.selection li { grid-template-columns: 30px 90px 1fr auto; }
+.selection li img, .selection li video { width: 90px; height: 90px; border-radius: 6px; object-fit: cover; background: #0d1117; }
+.selection li textarea { min-height: 0; }
+.selection .thumbbtn { padding: 0; border: 0; min-height: 0; background: none; cursor: zoom-in; }
+.stgrid { grid-template-columns: 1fr minmax(220px, 340px); }
+#stCanvas { width: 100%; height: auto; display: block; border-radius: var(--r2); border: var(--bw) var(--bs) var(--line); background: #0d1117; }
+.plat label { font-weight: 700; }
+.plat label { flex-wrap: wrap; }
+.plat .kind { flex-basis: 100%; padding-left: calc(1.2em + 10px); font-size: var(--t-xs); color: var(--muted); font-weight: normal; }
+.tbox .acts { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.res .acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.res.info { background: var(--chip); }
+@media (max-width: 760px) { .lite-note .cols { grid-template-columns: 1fr; } .selection li { grid-template-columns: 24px 70px 1fr; } }
+@media (max-width: 640px) { .top { position: static; } }
+
+</style>
+<script>
+// repo2social · Anzeige-Einstellungen & Barrierefreiheit · MIT · (c) 2026 schelter87
+// Wird im <head> geladen, damit Farben/Zoom schon vor dem ersten Zeichnen gelten (kein Flackern).
+(() => {
+"use strict";
+const KEY = "r2s-display";
+const DEFAULTS = {
+  theme: "auto",                 // auto | light | dark
+  colors: { bg: null, text: null, accent: null, border: null, focus: null },
+  font: "system", customFont: "",
+  fontScale: 1, lineHeight: 1.5, letterSpacing: 0, wordSpacing: 0,
+  borderWidth: 1, borderStyle: "solid", radius: 12, strongBorders: false,
+  focusWidth: 3, zoom: 1, reduceMotion: "auto", underlineLinks: true, bigTargets: false,
+};
+const ZOOMS = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+const FONTS = [
+  ["system", "Systemschrift", "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", true],
+  ["atkinson", "Atkinson Hyperlegible – für Sehbehinderung entwickelt", "'Atkinson Hyperlegible', sans-serif", true],
+  ["lexend", "Lexend – ruhiges Schriftbild, gut lesbar", "Lexend, sans-serif", true],
+  ["opendyslexic", "OpenDyslexic – für Legasthenie", "OpenDyslexic, sans-serif", true],
+  ["verdana", "Verdana", "Verdana, Geneva, sans-serif"],
+  ["arial", "Arial", "Arial, Helvetica, sans-serif"],
+  ["tahoma", "Tahoma", "Tahoma, sans-serif"],
+  ["georgia", "Georgia (Serifen)", "Georgia, 'Times New Roman', serif"],
+  ["comic", "Comic Sans MS", "'Comic Sans MS', 'Comic Neue', cursive"],
+  ["mono", "Festbreite (Monospace)", "ui-monospace, 'Cascadia Mono', Consolas, monospace"],
+  ["custom", "Eigene installierte Schrift …", null],
+];
+const PRESETS = [
+  ["Standard", { bg: null, text: null, accent: null, border: null, focus: null }],
+  ["Hoher Kontrast dunkel", { bg: "#000000", text: "#ffffff", accent: "#ffd60a", border: "#ffffff", focus: "#00e5ff" }],
+  ["Hoher Kontrast hell", { bg: "#ffffff", text: "#000000", accent: "#0000c8", border: "#000000", focus: "#d00000" }],
+  ["Gelb auf Schwarz", { bg: "#000000", text: "#ffff00", accent: "#00ffff", border: "#ffff00", focus: "#ff66ff" }],
+  ["Weiß auf Blau", { bg: "#002a5c", text: "#ffffff", accent: "#ffd166", border: "#9cc3ff", focus: "#ffd166" }],
+  ["Sepia (augenschonend)", { bg: "#f4ecd8", text: "#3b2f1e", accent: "#8a4b08", border: "#bfa77a", focus: "#0057d9" }],
+  ["Creme (Legasthenie)", { bg: "#fdf6e3", text: "#1f2a44", accent: "#1f5fbf", border: "#c9bfa5", focus: "#c2185b" }],
+  ["Dunkelgrau sanft", { bg: "#1e1e1e", text: "#d4d4d4", accent: "#6cb6ff", border: "#4a4a4a", focus: "#ffb86c" }],
+];
+const COLOR_LABELS = { bg: "Hintergrundfarbe", text: "Textfarbe", accent: "Akzentfarbe (Knöpfe, Auswahl)", border: "Rahmenfarbe", focus: "Fokusrahmen (Tastatur)" };
+
+// ------------------------------------------------------------ Speichern / Laden
+let S = load();
+function load() {
+  try { const v = JSON.parse(localStorage.getItem(KEY)); return v ? deepMerge(structuredClone(DEFAULTS), v) : structuredClone(DEFAULTS); }
+  catch { return structuredClone(DEFAULTS); }
+}
+function deepMerge(a, b) { for (const k in b) a[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) ? deepMerge(a[k] || {}, b[k]) : b[k]; return a; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+
+// ------------------------------------------------------------ Farb-Mathematik
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function hexToRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = [...h].map(c => c + c).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+const rgbToHex = (r, g, b) => "#" + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, "0")).join("");
+function rgbToHsv(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0; if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx]; }
+function hsvToRgb(h, s, v) { const f = n => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
+  return [f(5) * 255, f(3) * 255, f(1) * 255]; }
+function rgbToHsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let h = 0, s = 0; if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; }
+  return [(h * 60 + 360) % 360, s, l]; }
+function hslToRgb(h, s, l) { const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  return [f(0) * 255, f(8) * 255, f(4) * 255]; }
+function lum([r, g, b]) { const L = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * L(r) + 0.7152 * L(g) + 0.0722 * L(b); }
+function contrast(a, b) { const x = lum(hexToRgb(a)), y = lum(hexToRgb(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+function mix(a, b, t) { const A = hexToRgb(a), B = hexToRgb(b); return rgbToHex(...A.map((v, i) => v + (B[i] - v) * t)); }
+function parseAny(str) {   // akzeptiert #hex, rgb(), hsl(), Farbnamen …
+  str = String(str || "").trim(); if (!str) return null;
+  if (/^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(str)) return "#" + str.replace("#", "").toLowerCase().replace(/^(.)(.)(.)$/, "$1$1$2$2$3$3");
+  const c = document.createElement("canvas").getContext("2d"); c.fillStyle = "#010203"; c.fillStyle = str;
+  const v = c.fillStyle; if (v === "#010203" && !/010203/.test(str)) return null;
+  if (v.startsWith("#")) return v;
+  const m = v.match(/\d+(\.\d+)?/g); return m ? rgbToHex(+m[0], +m[1], +m[2]) : null;
+}
+const readable = (bg) => contrast(bg, "#ffffff") >= contrast(bg, "#000000") ? "#ffffff" : "#000000";
+
+// ------------------------------------------------------------ Anwenden
+const root = document.documentElement;
+const mq = matchMedia("(prefers-color-scheme: dark)");
+const mqMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const VARS = ["--bg", "--panel", "--chip", "--text", "--muted", "--line", "--accent", "--accent-2", "--on-accent", "--focus"];
+
+function apply() {
+  const theme = S.theme === "auto" ? (mq.matches ? "dark" : "light") : S.theme;
+  root.dataset.theme = theme;
+  VARS.forEach(v => root.style.removeProperty(v)); root.style.removeProperty("color-scheme");
+  const cs = getComputedStyle(root), base = v => parseAny(cs.getPropertyValue(v)) || "#000000";
+  const c = S.colors;
+  const bg = c.bg || base("--bg"), text = c.text || base("--text");
+  if (c.bg || c.text) {
+    const dark = lum(hexToRgb(bg)) < 0.2;
+    root.style.setProperty("--bg", bg);
+    root.style.setProperty("--panel", c.bg ? mix(bg, text, dark ? 0.05 : 0.025) : base("--panel"));
+    root.style.setProperty("--chip", mix(bg, text, 0.1));
+    root.style.setProperty("--text", text);
+    root.style.setProperty("--muted", mix(text, bg, 0.22));
+    root.style.setProperty("color-scheme", dark ? "dark" : "light");
+    if (!c.border) root.style.setProperty("--line", mix(bg, text, 0.38));
+  }
+  if (c.border) root.style.setProperty("--line", c.border);
+  if (c.accent) {
+    root.style.setProperty("--accent", c.accent);
+    root.style.setProperty("--accent-2", mix(c.accent, readable(c.accent) === "#ffffff" ? "#000000" : "#ffffff", 0.18));
+    root.style.setProperty("--on-accent", readable(c.accent));
+  }
+  if (c.focus) root.style.setProperty("--focus", c.focus);
+
+  const f = FONTS.find(x => x[0] === S.font);
+  root.style.setProperty("--font", S.font === "custom" && S.customFont ? `"${S.customFont.replace(/"/g, "")}", system-ui, sans-serif` : (f?.[2] || FONTS[0][2]));
+  root.style.setProperty("--fs", S.fontScale);
+  root.style.setProperty("--lh", S.lineHeight);
+  root.style.setProperty("--ls", S.letterSpacing + "em");
+  root.style.setProperty("--ws", S.wordSpacing + "em");
+  root.style.setProperty("--bw", S.borderWidth + "px");
+  root.style.setProperty("--bs", S.borderStyle);
+  root.style.setProperty("--radius", S.radius + "px");
+  root.style.setProperty("--fw", S.focusWidth + "px");
+  root.style.zoom = S.zoom;
+  root.classList.toggle("strong-borders", S.strongBorders);
+  root.classList.toggle("u-links", S.underlineLinks);
+  root.classList.toggle("big-targets", S.bigTargets);
+  root.classList.toggle("reduce-motion", S.reduceMotion === "on" || (S.reduceMotion === "auto" && mqMotion.matches));
+  document.dispatchEvent(new CustomEvent("r2s-display"));
+}
+mq.addEventListener?.("change", () => { apply(); syncHeader(); });
+apply();
+
+function set(path, value) {
+  const keys = path.split("."); let o = S; while (keys.length > 1) o = o[keys.shift()]; o[keys[0]] = value;
+  save(); apply(); syncHeader();
+}
+
+// ------------------------------------------------------------ Farbwähler (2D-Feld + Farbton + Eingabefelder)
+function ColorPicker(el, initial, onChange, label) {
+  let [h, s, v] = rgbToHsv(...hexToRgb(initial || "#808080"));
+  const id = "cp" + Math.random().toString(36).slice(2, 8);
+  el.innerHTML = `<div class="cp">
+    <div class="cp-sv" tabindex="0" role="slider" aria-label="${label}: Farbfeld. Pfeil links/rechts = Sättigung, Pfeil hoch/runter = Helligkeit, mit Umschalt in größeren Schritten"
+         aria-valuemin="0" aria-valuemax="100"><div class="cp-dot"></div></div>
+    <div class="cp-side">
+      <label for="${id}-h"><b>Farbton</b></label>
+      <input id="${id}-h" class="cp-hue" type="range" min="0" max="360" step="1">
+      <div class="cp-prev" aria-hidden="true"><span class="p-old">vorher</span><span class="p-new">neu</span></div>
+      <div class="cp-fields">
+        <label class="wide">HEX oder Farbname <input class="f-hex" spellcheck="false" autocomplete="off"></label>
+        <label>R <input class="f-r" type="number" min="0" max="255" inputmode="numeric"></label>
+        <label>G <input class="f-g" type="number" min="0" max="255" inputmode="numeric"></label>
+        <label>B <input class="f-b" type="number" min="0" max="255" inputmode="numeric"></label>
+        <label>H° <input class="f-hh" type="number" min="0" max="360" inputmode="numeric"></label>
+        <label>S % <input class="f-ss" type="number" min="0" max="100" inputmode="numeric"></label>
+        <label>L % <input class="f-ll" type="number" min="0" max="100" inputmode="numeric"></label>
+      </div>
+      <div class="cp-sw" role="group" aria-label="Schnellauswahl"></div>
+      <div class="cp-acts">${window.EyeDropper ? `<button type="button" class="small f-eye">💧 Pipette</button>` : ""}</div>
+    </div></div>`;
+  const sv = el.querySelector(".cp-sv"), dot = el.querySelector(".cp-dot"), hue = el.querySelector(".cp-hue");
+  const q = c => el.querySelector(c);
+  q(".p-old").style.background = initial || "transparent"; q(".p-old").style.color = initial ? readable(initial) : "inherit";
+  const sws = ["#000000", "#ffffff", "#1b1f24", "#f6f7f9", "#ffff00", "#ffd60a", "#00e5ff", "#0000c8", "#4b4bc8", "#d00000", "#116329", "#f4ecd8", "#fdf6e3", "#002a5c"];
+  q(".cp-sw").innerHTML = sws.map(c => `<button type="button" style="background:${c}" data-c="${c}" aria-label="Farbe ${c}" title="${c}"></button>`).join("");
+
+  const hex = () => rgbToHex(...hsvToRgb(h, s, v));
+  function render(skip) {
+    const x = hex(), rgb = hexToRgb(x), hsl = rgbToHsl(...rgb);
+    sv.style.backgroundColor = `hsl(${h} 100% 50%)`;
+    dot.style.left = s * 100 + "%"; dot.style.top = (1 - v) * 100 + "%";
+    sv.setAttribute("aria-valuenow", Math.round(v * 100));
+    sv.setAttribute("aria-valuetext", `${x}, Sättigung ${Math.round(s * 100)} %, Helligkeit ${Math.round(v * 100)} %`);
+    if (skip !== "hue") hue.value = Math.round(h);
+    hue.setAttribute("aria-valuetext", `Farbton ${Math.round(h)} Grad`);
+    q(".p-new").style.background = x; q(".p-new").style.color = readable(x);
+    if (skip !== "hex") q(".f-hex").value = x;
+    if (skip !== "rgb") { q(".f-r").value = rgb[0]; q(".f-g").value = rgb[1]; q(".f-b").value = rgb[2]; }
+    if (skip !== "hsl") { q(".f-hh").value = Math.round(hsl[0]); q(".f-ss").value = Math.round(hsl[1] * 100); q(".f-ll").value = Math.round(hsl[2] * 100); }
+  }
+  const emit = skip => { render(skip); onChange(hex()); };
+  function setHex(x, skip) { const p = parseAny(x); if (!p) return false; const hv = rgbToHsv(...hexToRgb(p)); if (hv[1] > 0.001) h = hv[0]; s = hv[1]; v = hv[2]; emit(skip); return true; }
+
+  const fromPointer = e => { const r = sv.getBoundingClientRect(); s = clamp((e.clientX - r.left) / r.width, 0, 1); v = 1 - clamp((e.clientY - r.top) / r.height, 0, 1); emit(); };
+  sv.addEventListener("pointerdown", e => { sv.setPointerCapture(e.pointerId); sv.focus(); fromPointer(e); });
+  sv.addEventListener("pointermove", e => { if (sv.hasPointerCapture(e.pointerId)) fromPointer(e); });
+  sv.addEventListener("keydown", e => {
+    const st = e.shiftKey ? 0.1 : 0.01, m = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, st], ArrowDown: [0, -st],
+      PageUp: [0, 0.1], PageDown: [0, -0.1], Home: [-1, 0], End: [1, 0] }[e.key];
+    if (!m) return; e.preventDefault(); s = clamp(s + m[0], 0, 1); v = clamp(v + m[1], 0, 1); emit();
+  });
+  hue.addEventListener("input", () => { h = +hue.value; emit("hue"); });
+  q(".f-hex").addEventListener("input", e => { const ok = setHex(e.target.value, "hex"); e.target.setAttribute("aria-invalid", ok ? "false" : "true"); });
+  q(".f-hex").addEventListener("blur", () => render());
+  ["f-r", "f-g", "f-b"].forEach(c => q("." + c).addEventListener("input", () =>
+    setHex(rgbToHex(+q(".f-r").value || 0, +q(".f-g").value || 0, +q(".f-b").value || 0), "rgb")));
+  ["f-hh", "f-ss", "f-ll"].forEach(c => q("." + c).addEventListener("input", () =>
+    setHex(rgbToHex(...hslToRgb(clamp(+q(".f-hh").value || 0, 0, 360), clamp(+q(".f-ss").value || 0, 0, 100) / 100, clamp(+q(".f-ll").value || 0, 0, 100) / 100)), "hsl")));
+  q(".cp-sw").addEventListener("click", e => { const c = e.target.dataset?.c; if (c) setHex(c); });
+  q(".f-eye")?.addEventListener("click", async () => { try { const r = await new EyeDropper().open(); setHex(r.sRGBHex); } catch {} });
+  render();
+  return { set: x => setHex(x) };
+}
+
+// ------------------------------------------------------------ Oberfläche des Bereichs „Anzeige“
+const $ = (s, el = document) => el.querySelector(s);
+function rangeRow(id, label, path, min, max, step, fmt) {
+  const val = path.split(".").reduce((o, k) => o[k], S);
+  return `<div class="rng"><label for="${id}">${label}</label>
+    <input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-path="${path}" data-fmt="${fmt}" aria-valuetext="${fmtVal(val, fmt)}">
+    <output for="${id}">${fmtVal(val, fmt)}</output></div>`;
+}
+function fmtVal(v, f) { v = +v; return f === "%" ? Math.round(v * 100) + " %" : f === "px" ? v + " px" : f === "em" ? v.toFixed(2) + " em" : f === "x" ? v.toFixed(2) + "×" : String(v); }
+function fontAvailable(name) {
+  if (["system", "custom"].includes(name)) return null;
+  const f = FONTS.find(x => x[0] === name); if (f?.[3]) return true;
+  const fam = f[2].split(",")[0].replace(/['"]/g, "").trim();
+  const c = document.createElement("canvas").getContext("2d"), t = "mmmmmmmmmmlliWW@#ÄÖÜß";
+  return ["monospace", "serif"].some(b => { c.font = `40px ${b}`; const w1 = c.measureText(t).width; c.font = `40px "${fam}", ${b}`; return c.measureText(t).width !== w1; });
+}
+
+function buildPanel() {
+  const body = $("#displayBody");
+  const VAR = { bg: "--bg", text: "--text", accent: "--accent", border: "--line", focus: "--focus" };
+  const colorRows = Object.keys(COLOR_LABELS).map(k => `
+    <details class="colorrow" data-color="${k}">
+      <summary><span class="sw" style="background:${S.colors[k] || `var(${VAR[k]})`}"></span><span>${COLOR_LABELS[k]}</span>
+        <code>${S.colors[k] || "Standard"}</code></summary>
+      <div class="body"><div class="cp-host"></div>
+        <div class="row"><button type="button" class="small" data-reset="${k}">Auf Standard zurücksetzen</button></div></div>
+    </details>`).join("");
+
+  body.innerHTML = `
+  <section class="dsec" aria-labelledby="d-theme"><h3 id="d-theme">Hell / Dunkel</h3>
+    <div class="seg" role="radiogroup" aria-labelledby="d-theme">
+      ${[["auto", "🖥 Wie das System"], ["light", "☀️ Hell"], ["dark", "🌙 Dunkel"]].map(([v, l]) =>
+        `<label class="check"><input type="radio" name="theme" value="${v}" ${S.theme === v ? "checked" : ""}> ${l}</label>`).join("")}
+    </div></section>
+
+  <section class="dsec" aria-labelledby="d-pre"><h3 id="d-pre">Farbschemas</h3>
+    <p class="hint">Ein Klick setzt alle Farben auf einmal. Danach kannst du jede Farbe einzeln anpassen.</p>
+    <div class="presets">${PRESETS.map(([n, c], i) => `<button type="button" data-preset="${i}">
+      <span class="sw2" aria-hidden="true" style="background:${c.bg || "var(--bg)"};color:${c.text || "var(--text)"};border-color:${c.accent || "var(--accent)"}">Aa</span>${n}</button>`).join("")}</div>
+  </section>
+
+  <section class="dsec" aria-labelledby="d-col"><h3 id="d-col">Eigene Farben</h3>
+    <p class="hint">Farbe im Feld mit Maus/Finger oder mit den Pfeiltasten wählen, oder als HEX, RGB, HSL oder Farbname (z. B. <code>navy</code>) eintippen.</p>
+    ${colorRows}
+    <div class="contrast" id="contrastBox" aria-live="polite"></div>
+  </section>
+
+  <section class="dsec" aria-labelledby="d-font"><h3 id="d-font">Schrift</h3>
+    <div class="fontpick" role="radiogroup" aria-labelledby="d-font">
+      ${FONTS.map(([id, label, fam]) => { const a = fontAvailable(id);
+        return `<label><input type="radio" name="font" value="${id}" ${S.font === id ? "checked" : ""}>
+          <span class="sample" style="${fam ? `font-family:${fam}` : ""}">${label}</span>
+          ${a === true ? `<span class="avail">✓ verfügbar</span>` : a === false ? `<span class="avail">nicht installiert</span>` : ""}</label>`; }).join("")}
+    </div>
+    <div class="field ${S.font === "custom" ? "" : "hidden"}" id="customFontWrap" style="margin-top:8px">
+      <label for="customFont">Name einer auf deinem Rechner installierten Schrift</label>
+      <input id="customFont" value="${S.customFont || ""}" placeholder="z. B. Calibri, Open Sans, Inter">
+    </div>
+    <div class="dgrid" style="margin-top:12px">
+      ${rangeRow("r-fs", "Schriftgröße", "fontScale", 0.8, 2, 0.05, "%")}
+      ${rangeRow("r-lh", "Zeilenabstand", "lineHeight", 1.2, 2.5, 0.05, "x")}
+      ${rangeRow("r-ls", "Buchstabenabstand", "letterSpacing", 0, 0.25, 0.01, "em")}
+      ${rangeRow("r-ws", "Wortabstand", "wordSpacing", 0, 0.6, 0.02, "em")}
+    </div>
+  </section>
+
+  <section class="dsec" aria-labelledby="d-border"><h3 id="d-border">Rahmen</h3>
+    <div class="dgrid">
+      ${rangeRow("r-bw", "Rahmenstärke", "borderWidth", 0, 6, 1, "px")}
+      ${rangeRow("r-rad", "Ecken-Rundung", "radius", 0, 28, 1, "px")}
+      <div class="field"><label for="r-bs"><b>Rahmenart</b></label>
+        <select id="r-bs">${[["solid", "durchgezogen"], ["dashed", "gestrichelt"], ["dotted", "gepunktet"], ["double", "doppelt"]].map(([v, l]) =>
+          `<option value="${v}" ${S.borderStyle === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+      ${rangeRow("r-fw", "Fokusrahmen (Tastatur)", "focusWidth", 2, 8, 1, "px")}
+      <label class="check full"><input type="checkbox" id="c-strong" ${S.strongBorders ? "checked" : ""}> Kacheln und Felder immer kräftig umranden</label>
+    </div>
+    <p class="hint">Die Rahmenfarbe stellst du oben unter „Eigene Farben“ ein.</p>
+  </section>
+
+  <section class="dsec" aria-labelledby="d-zoom"><h3 id="d-zoom">Zoom</h3>
+    <div class="seg" role="group" aria-labelledby="d-zoom">
+      ${ZOOMS.map(z => `<button type="button" class="small" data-zoom="${z}" aria-pressed="${S.zoom === z}">${Math.round(z * 100)} %</button>`).join("")}
+    </div>
+    <p class="hint">Vergrößert die ganze Oberfläche. Unabhängig davon kannst du oben die Schriftgröße einstellen.</p>
+  </section>
+
+  <section class="dsec" aria-labelledby="d-use"><h3 id="d-use">Bedienung</h3>
+    <label class="check"><input type="checkbox" id="c-links" ${S.underlineLinks ? "checked" : ""}> Links unterstreichen</label>
+    <label class="check"><input type="checkbox" id="c-targets" ${S.bigTargets ? "checked" : ""}> Große Klickflächen (mind. 48 px)</label>
+    <div class="field"><label for="c-motion"><b>Animationen</b></label>
+      <select id="c-motion"><option value="auto" ${S.reduceMotion === "auto" ? "selected" : ""}>wie im System eingestellt</option>
+        <option value="on" ${S.reduceMotion === "on" ? "selected" : ""}>aus (Bewegung reduzieren)</option>
+        <option value="off" ${S.reduceMotion === "off" ? "selected" : ""}>an</option></select></div>
+  </section>
+
+  <section class="dsec" aria-labelledby="d-keys"><h3 id="d-keys">Tastatur</h3>
+    <dl class="keys">
+      <dt><kbd>Tab</kbd> / <kbd>Umschalt</kbd>+<kbd>Tab</kbd></dt><dd>zum nächsten / vorherigen Element</dd>
+      <dt><kbd>Enter</kbd> / <kbd>Leertaste</kbd></dt><dd>Knopf drücken, Kästchen an/aus</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>zwischen Reitern wechseln, Regler bewegen</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Fenster schließen</dd>
+      <dt><kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>A</kbd></dt><dd>Anzeige-Einstellungen öffnen</dd>
+      <dt><kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>D</kbd></dt><dd>Hell / Dunkel umschalten</dd>
+      <dt><kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></dt><dd>Zoom größer / kleiner / 100 %</dd>
+      <dt><kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>1</kbd>…<kbd>6</kbd></dt><dd>zu Schritt 1 bis 6 springen</dd>
+    </dl>
+  </section>`;
+
+  body.querySelectorAll('input[name=theme]').forEach(r => r.onchange = () => set("theme", r.value));
+  body.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => { S.colors = { ...PRESETS[+b.dataset.preset][1] }; save(); apply(); syncHeader(); buildPanel(); announce(`Farbschema ${PRESETS[+b.dataset.preset][0]} aktiv`); });
+  body.querySelectorAll(".colorrow").forEach(d => {
+    const k = d.dataset.color; let picker = null;
+    d.addEventListener("toggle", () => {
+      if (d.open && !picker) {
+        const cur = S.colors[k] || parseAny(getComputedStyle(root).getPropertyValue({ bg: "--bg", text: "--text", accent: "--accent", border: "--line", focus: "--focus" }[k]));
+        picker = ColorPicker(d.querySelector(".cp-host"), cur, x => { S.colors[k] = x; save(); apply(); updateRow(d, x); updateContrast(); }, COLOR_LABELS[k]);
+      }
+    });
+    d.querySelector("[data-reset]").onclick = () => { S.colors[k] = null; save(); apply(); updateRow(d, null); updateContrast(); d.open = false; picker = null; d.querySelector(".cp-host").innerHTML = ""; };
+  });
+  body.querySelectorAll('input[name=font]').forEach(r => r.onchange = () => { set("font", r.value); $("#customFontWrap").classList.toggle("hidden", r.value !== "custom"); });
+  $("#customFont").oninput = e => set("customFont", e.target.value);
+  body.querySelectorAll("input[type=range][data-path]").forEach(r => r.oninput = () => {
+    set(r.dataset.path, +r.value); const t = fmtVal(r.value, r.dataset.fmt); r.nextElementSibling.textContent = t; r.setAttribute("aria-valuetext", t); });
+  $("#r-bs").onchange = e => set("borderStyle", e.target.value);
+  $("#c-strong").onchange = e => set("strongBorders", e.target.checked);
+  $("#c-links").onchange = e => set("underlineLinks", e.target.checked);
+  $("#c-targets").onchange = e => set("bigTargets", e.target.checked);
+  $("#c-motion").onchange = e => set("reduceMotion", e.target.value);
+  body.querySelectorAll("[data-zoom]").forEach(b => b.onclick = () => setZoom(+b.dataset.zoom));
+  updateContrast();
+}
+function updateRow(d, x) { d.querySelector(".sw").style.background = x || `var(${{ bg: "--bg", text: "--text", accent: "--accent", border: "--line", focus: "--focus" }[d.dataset.color]})`; d.querySelector("code").textContent = x || "Standard"; }
+function updateContrast() {
+  const box = $("#contrastBox"); if (!box) return;
+  const cs = getComputedStyle(root), g = v => parseAny(cs.getPropertyValue(v));
+  const rows = [["Text auf Hintergrund", g("--text"), g("--bg"), 4.5], ["Text auf Feldern", g("--text"), g("--panel"), 4.5],
+    ["Grauer Hinweistext", g("--muted"), g("--panel"), 4.5], ["Knopfbeschriftung", g("--on-accent"), g("--accent"), 4.5],
+    ["Rahmen", g("--line"), g("--panel"), 3], ["Fokusrahmen", g("--focus"), g("--bg"), 3]];
+  box.innerHTML = `<b>Kontrast-Prüfung (WCAG)</b>` + rows.map(([n, a, b, need]) => {
+    if (!a || !b) return ""; const r = contrast(a, b), aaa = need === 4.5 ? 7 : 4.5;
+    const cls = r >= aaa ? "good" : r >= need ? "good" : "bad", lab = r >= aaa ? "AAA ✓" : r >= need ? "AA ✓" : "zu schwach ✗";
+    return `<div><span>${n}</span><span><b>${r.toFixed(1)} : 1</b> <span class="badge ${cls}">${lab}</span></span></div>`; }).join("");
+}
+
+// ------------------------------------------------------------ Kopfzeile: Zoom & Hell/Dunkel
+function setZoom(z) { set("zoom", Math.round(clamp(z, 0.5, 3) * 100) / 100); announce(`Zoom ${Math.round(S.zoom * 100)} Prozent`);
+  document.querySelectorAll("[data-zoom]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.zoom === S.zoom)); }
+function stepZoom(dir) { const i = ZOOMS.findIndex(z => z >= S.zoom - 0.001); const n = dir > 0 ? ZOOMS[Math.min(ZOOMS.length - 1, (ZOOMS[i] > S.zoom + 0.001 ? i : i + 1))] : ZOOMS[Math.max(0, i - 1)]; setZoom(dir === 0 ? 1 : n); }
+function effectiveDark() { return S.colors.bg ? lum(hexToRgb(S.colors.bg)) < 0.2 : root.dataset.theme === "dark"; }
+function toggleTheme() {
+  const goDark = !effectiveDark();
+  if (S.colors.bg || S.colors.text) {   // eigene Farben würden Hell/Dunkel überdecken → ausschalten
+    S.colors = { ...S.colors, bg: null, text: null, border: null };
+    announce("Eigene Hintergrund- und Textfarbe ausgeschaltet.");
+  }
+  set("theme", goDark ? "dark" : "light");
+  announce(goDark ? "Dunkler Modus" : "Heller Modus");
+  document.querySelectorAll('input[name=theme]').forEach(r => r.checked = r.value === S.theme);
+}
+function syncHeader() {
+  const o = document.getElementById("zoomVal"); if (o) o.textContent = Math.round(S.zoom * 100) + " %";
+  const t = document.getElementById("btnTheme");
+  if (t) { const dark = effectiveDark(); t.setAttribute("aria-pressed", dark); t.innerHTML = dark ? "🌙 <span>Dunkel</span>" : "☀️ <span>Hell</span>";
+    t.setAttribute("aria-label", `Dunkler Modus ${dark ? "an" : "aus"}`); }
+  updateContrast();
+}
+function announce(msg) { const s = document.getElementById("srStatus"); if (s) { s.textContent = ""; setTimeout(() => s.textContent = msg, 30); } }
+
+document.addEventListener("DOMContentLoaded", () => {
+  syncHeader();
+  $("#zoomOut").onclick = () => stepZoom(-1);
+  $("#zoomIn").onclick = () => stepZoom(1);
+  $("#zoomVal").closest("button").onclick = () => stepZoom(0);
+  $("#btnTheme").onclick = toggleTheme;
+  const dlg = $("#dlgDisplay");
+  $("#btnDisplay").onclick = () => { buildPanel(); dlg.showModal(); };
+  $("#btnDisplayReset").onclick = () => { if (!confirm("Alle Anzeige-Einstellungen zurücksetzen?")) return; S = structuredClone(DEFAULTS); save(); apply(); syncHeader(); buildPanel(); announce("Anzeige zurückgesetzt"); };
+  document.addEventListener("keydown", e => {
+    if (!(e.altKey && e.shiftKey) || e.ctrlKey || e.metaKey) return;
+    const c = e.code, k = e.key;
+    if (c === "KeyA") { e.preventDefault(); dlg.open ? dlg.close() : $("#btnDisplay").click(); }
+    else if (c === "KeyD") { e.preventDefault(); toggleTheme(); }
+    else if (["Equal", "BracketRight", "NumpadAdd"].includes(c) || k === "+") { e.preventDefault(); stepZoom(1); }
+    else if (["Minus", "Slash", "NumpadSubtract"].includes(c) || k === "-" || k === "_") { e.preventDefault(); stepZoom(-1); }
+    else if (c === "Digit0" || c === "Numpad0" || k === "=") { e.preventDefault(); stepZoom(0); }
+    else if (/^Digit[1-6]$/.test(c)) { const sec = document.getElementById("s" + c.slice(5)); if (sec && !sec.classList.contains("hidden")) { e.preventDefault(); const h = sec.querySelector("h2"); h.tabIndex = -1; h.focus(); h.scrollIntoView({ block: "start" }); } }
+  });
+});
+window.R2SDisplay = { announce, apply };
+})();
+
+</script>
+<script>
+// repo2social Lite · läuft komplett im Browser · MIT · (c) 2026 schelter87
+(() => {
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const announce = m => window.R2SDisplay?.announce(m);
+function toast(msg, ms = 3200) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), ms); }
+const show = id => $("#" + id).classList.remove("hidden");
+
+// ------------------------------------------------------------ Zustand
+const ST = { repo: null, media: [], texts: {}, sel: new Set(["mastodon", "bluesky"]), lang: "de", link: "", pagesBase: null };
+
+// ------------------------------------------------------------ Plattformen
+const e = encodeURIComponent;
+const firstLine = t => t.split("\n")[0].slice(0, 200);
+const PLATS = [
+  { id: "mastodon", name: "Mastodon", icon: "🐘", lim: 500, direct: true, share: t => `${shareInst("mastodon", "https://mastodon.social")}/share?text=${e(t)}` },
+  { id: "bluesky", name: "Bluesky", icon: "🦋", lim: 300, direct: true, share: t => `https://bsky.app/intent/compose?text=${e(t)}` },
+  { id: "misskey", name: "Misskey", icon: "🌐", lim: 3000, direct: true, share: t => `${shareInst("misskey", "https://misskey.io")}/share?text=${e(t)}` },
+  { id: "lemmy", name: "Lemmy", icon: "🐭", lim: 10000, direct: true, info: "Erste Zeile = Titel",
+    share: (t, l) => `${acc("lemmy.url") || "https://lemmy.ml"}/create_post?title=${e(firstLine(t))}&body=${e(t.split("\n").slice(1).join("\n").trim())}${l ? "&url=" + e(l) : ""}` },
+  { id: "threads", name: "Threads", icon: "🧵", lim: 500, share: t => `https://www.threads.net/intent/post?text=${e(t)}` },
+  { id: "linkedin", name: "LinkedIn", icon: "💼", lim: 3000, share: t => `https://www.linkedin.com/feed/?shareActive=true&text=${e(t)}` },
+  { id: "xing", name: "Xing", icon: "🟢", lim: 3000, share: (t, l) => l ? `https://www.xing.com/spi/shares/new?url=${e(l)}` : null },
+  { id: "facebook", name: "Facebook", icon: "📘", lim: 5000, share: (t, l) => l ? `https://www.facebook.com/sharer/sharer.php?u=${e(l)}` : "https://www.facebook.com/" },
+  { id: "reddit", name: "Reddit", icon: "👽", lim: 10000, share: (t, l) => `https://www.reddit.com/submit?title=${e(firstLine(t))}${l ? "&url=" + e(l) : "&text=" + e(t)}` },
+  { id: "telegram", name: "Telegram", icon: "✈️", lim: 1024, share: (t, l) => `https://t.me/share/url?url=${e(l || "")}&text=${e(l ? t.replace(l, "").trim() : t)}` },
+  { id: "whatsapp", name: "WhatsApp", icon: "💬", lim: 1000, share: t => `https://wa.me/?text=${e(t)}` },
+  { id: "x", name: "X (Twitter)", icon: "✖️", lim: 280, share: t => `https://x.com/intent/post?text=${e(t)}` },
+  { id: "instagram", name: "Instagram", icon: "📸", lim: 2200, open: "https://www.instagram.com/", info: "Bild nötig, nur in der App" },
+  { id: "pixelfed", name: "Pixelfed", icon: "🖼", lim: 500, open: "https://pixelfed.social/i/compose", info: "Bild nötig" },
+  { id: "tiktok", name: "TikTok", icon: "🎵", lim: 2200, open: "https://www.tiktok.com/tiktokstudio/upload", info: "Video nötig" },
+  { id: "youtube", name: "YouTube", icon: "▶️", lim: 5000, open: "https://studio.youtube.com/", info: "Video nötig" },
+  { id: "peertube", name: "PeerTube", icon: "🎞", lim: 10000, open: null, info: "Video auf deiner Instanz hochladen" },
+  { id: "twitch", name: "Twitch", icon: "🟣", lim: 300, open: "https://dashboard.twitch.tv/", info: "Story nur in der Twitch-App" },
+  { id: "pinterest", name: "Pinterest", icon: "📌", lim: 500, open: "https://www.pinterest.com/pin-creation-tool/", info: "Bild nötig" },
+  { id: "discord", name: "Discord", icon: "🎮", lim: 2000, open: null, info: "Text kopieren und einfügen" },
+];
+const P = Object.fromEntries(PLATS.map(p => [p.id, p]));
+function shareInst(k, def) { return (acc("share." + k) || acc(k + ".url") || def).replace(/\/+$/, ""); }
+
+// ------------------------------------------------------------ Konten
+const ACC_KEY = "r2s-lite-accounts";
+let ACC = {};
+try { ACC = JSON.parse(localStorage.getItem(ACC_KEY) || sessionStorage.getItem(ACC_KEY) || "{}"); } catch { ACC = {}; }
+const remembered = () => { try { return !!localStorage.getItem(ACC_KEY); } catch { return false; } };
+function acc(path) { return (ACC[path] || "").trim(); }
+function saveAcc() {
+  try {
+    const s = JSON.stringify(ACC);
+    if ($("#accRemember").checked) { localStorage.setItem(ACC_KEY, s); sessionStorage.removeItem(ACC_KEY); }
+    else { sessionStorage.setItem(ACC_KEY, s); localStorage.removeItem(ACC_KEY); }
+  } catch {}
+}
+const hasAcc = id => ({ mastodon: acc("mastodon.url") && acc("mastodon.token"), bluesky: acc("bluesky.handle") && acc("bluesky.pass"),
+  misskey: acc("misskey.url") && acc("misskey.token"), lemmy: acc("lemmy.url") && acc("lemmy.user") && acc("lemmy.pass") && acc("lemmy.community") }[id]);
+const base = u => { u = u.trim().replace(/\/+$/, ""); return /^https?:\/\//.test(u) ? u : "https://" + u; };
+
+// ------------------------------------------------------------ Spracherkennung (Deutsch / Englisch)
+const STOP = {
+  de: "der die das und ist nicht ein eine einen zu mit auf für von den dem sich auch es wir ihr sie werden wird wie oder aber wenn noch nach bei aus über alle hier mehr jetzt kann können dein deine unser unsere ihre sind war haben hat diese dieser dieses nur schon sehr zum zur im ins vom".split(" "),
+  en: "the and is not a an to with on for of in it we you they be will how or but if still after at from about all here more now can your our their are was have has this these that only already very into by what which get just".split(" "),
+};
+function detect(text) {
+  const words = (String(text).toLowerCase().match(/[a-zäöüß]+/g) || []);
+  const sc = { de: 0, en: 0 }; for (const w of words) { if (STOP.de.includes(w)) sc.de++; if (STOP.en.includes(w)) sc.en++; }
+  if (/[äöüß]/.test(text)) sc.de += 2;
+  const tot = sc.de + sc.en; if (tot < 3) return null;
+  return { lang: sc.de >= sc.en ? "de" : "en", share: Math.round(Math.max(sc.de, sc.en) / tot * 100) };
+}
+function htmlText(html) {
+  const d = new DOMParser().parseFromString(html, "text/html");
+  d.querySelectorAll("script,style,noscript,code,pre,svg").forEach(n => n.remove());
+  return { text: d.body?.innerText || d.body?.textContent || "", lang: (d.documentElement.getAttribute("lang") || "").toLowerCase().slice(0, 2) || null, title: d.title };
+}
+
+// ------------------------------------------------------------ Texte (Vorlagen, gleich wie in der Vollversion)
+const T = { de: { new: "Neu auf GitHub", stars: "Sterne", bio: "Link auch in der Bio" }, en: { new: "New on GitHub", stars: "stars", bio: "link in bio" } };
+function tags(r, n) {
+  let t = [];
+  if (r.language) t.push("#" + r.language.replace(/\W/g, ""));
+  t = t.concat((r.topics || []).filter(x => x.replace(/[#\s]/g, "")).map(x => "#" + x.replace(/^#/, "").replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()).replace(/[\s\W]/gu, "")));
+  if (r.kind === "github") t.push("#OpenSource", "#GitHub", "#WebDev");
+  return [...new Set(t)].filter(x => x.length > 1).slice(0, n);
+}
+function tpl(p, r, link, lang) {
+  const t = { ...(T[lang] || T.en) };
+  if (r.kind !== "github") { t.new = lang === "de" ? "Neu" : "New"; r = { ...r, stars: null }; }
+  const desc = r.description || "", name = r.name, stars = r.stars;
+  const by = r.by ? (lang === "de" ? `\n\nvon ${r.by}` : `\n\nby ${r.by}`) : "";
+  const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+  if (p === "x") { const tg = tags(r, 2).join(" "), body = `🚀 ${name}: ${desc}`, room = 280 - (2 + (link ? 24 : 0) + tg.length + 1); return cut(body, room) + `\n\n${link}\n${tg}`.replace(/\n\n\n/, "\n\n"); }
+  if (p === "bluesky") { const tail = (link ? `\n\n🔗 ${link}` : "") + "\n" + tags(r, 3).join(" "); return cut(`🚀 ${name} – ${desc}`, 300 - [...tail].length) + tail; }
+  if (p === "instagram" || p === "tiktok") {
+    const lt = link.replace(/^https?:\/\//, ""), meta = [stars != null ? `⭐ ${stars} ${t.stars}` : "", r.language || ""].filter(Boolean).join(" · ");
+    return `🚀 ${name}\n\n${desc}` + (meta ? `\n\n${meta}` : "") + by + (lt ? `\n\n🔗 ${lt} (${t.bio})` : "") + "\n\n" + tags(r, p === "tiktok" ? 5 : 12).join(" "); }
+  if (p === "discord") return `**🚀 ${name}**\n${desc}` + (stars != null ? `\n⭐ ${stars}` : "") + (link ? `\n🔗 ${link}` : "") + by;
+  if (p === "telegram") return `🚀 ${name}\n\n${desc}` + (stars != null ? `\n\n⭐ ${stars} ${t.stars}` : "") + (link ? `\n🔗 ${link}` : "") + by + "\n\n" + tags(r, 5).join(" ");
+  if (p === "lemmy" || p === "reddit") return cut(`${name} – ${desc}`, 190) + "\n\n" + desc + by + (link ? `\n\n${link}` : "");
+  if (p === "peertube" || p === "youtube") return cut(`${name} – ${desc}`, 100) + "\n\n" + desc + by + (link ? `\n\n🔗 ${link}` : "") + "\n\n" + tags(r, 5).join(" ");
+  if (["linkedin", "xing", "facebook", "whatsapp", "pinterest", "twitch"].includes(p)) {
+    const s = `🚀 ${name}\n\n${desc}` + by + (link ? `\n\n🔗 ${link}` : "") + (p === "whatsapp" ? "" : "\n\n" + tags(r, 5).join(" "));
+    return cut(s, P[p].lim); }
+  const txt = `🚀 ${t.new}: ${name}\n\n${desc}` + (stars != null ? `\n\n⭐ ${stars} ${t.stars}` : "") + by
+    + (link ? (stars != null && !by ? "\n" : "\n\n") + `🔗 ${link}` : "") + "\n\n" + tags(r, 6).join(" ");
+  return cut(txt.trim(), P[p]?.lim || 500);
+}
+function count(p, s) {
+  if (p === "x") s = s.replace(/https?:\/\/\S+/g, "x".repeat(23));
+  if (window.Intl?.Segmenter) return [...new Intl.Segmenter().segment(s)].length;
+  return [...s].length;
+}
+
+// ------------------------------------------------------------ GitHub
+async function gh(path) {
+  const r = await fetch("https://api.github.com" + path, { headers: { Accept: "application/vnd.github+json" } });
+  if (r.status === 403 && r.headers.get("x-ratelimit-remaining") === "0") {
+    const reset = new Date(+r.headers.get("x-ratelimit-reset") * 1000);
+    throw new Error(`GitHub erlaubt ohne Anmeldung 60 Abfragen pro Stunde. Wieder möglich ab ${reset.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr.`);
+  }
+  if (r.status === 404) throw new Error("Nicht gefunden. Ist der Name richtig geschrieben und das Projekt öffentlich?");
+  if (!r.ok) throw new Error(`GitHub antwortet mit Fehler ${r.status}.`);
+  return r.json();
+}
+const raw = (o, n, br, path) => `https://raw.githubusercontent.com/${o}/${n}/${br}/${path.split("/").map(e).join("/")}`;
+
+function parseInput(v) {
+  v = v.trim().replace(/\.git$/, "").replace(/\/+$/, "");
+  let m = v.match(/github\.com\/([^/\s]+)\/([^/\s#?]+)/i) || v.match(/^([\w.-]+)\/([\w.-]+)$/);
+  if (m) return { owner: m[1], repo: m[2] };
+  m = v.match(/github\.com\/([^/\s]+)/i) || v.match(/^@?([\w.-]+)$/);
+  if (m) return { user: m[1] };
+  m = v.match(/^https?:\/\/([\w-]+)\.github\.io\/([^/\s]+)/i);
+  if (m) return { owner: m[1], repo: m[2] };
+  return null;
+}
+
+async function scan(ev) {
+  ev?.preventDefault();
+  const box = $("#scanResult"), q = parseInput($("#scanInput").value);
+  if (!q) { box.innerHTML = `<p class="res fail">Bitte einen GitHub-Benutzernamen oder einen Repo-Link eingeben.</p>`; return; }
+  box.innerHTML = `<div class="progress" role="progressbar" aria-label="Wird geladen"><div class="bar"></div></div>`;
+  try {
+    if (q.repo) return await loadRepo(q.owner, q.repo);
+    const repos = (await gh(`/users/${e(q.user)}/repos?per_page=100&sort=updated`)).filter(r => !r.fork || true);
+    if (!repos.length) { box.innerHTML = `<p class="hint">Keine öffentlichen Projekte gefunden.</p>`; return; }
+    box.innerHTML = `<p><b>${repos.length} Projekte</b> von ${esc(q.user)}. Wähle eins aus:</p>
+      <ul class="repos">${repos.map(r => `<li><button type="button" class="repo" data-o="${esc(r.owner.login)}" data-n="${esc(r.name)}">
+        <b>${esc(r.name)}</b><p>${esc(r.description || "Keine Beschreibung")}</p>
+        ${r.language ? `<span class="badge">${esc(r.language)}</span>` : ""}<span class="badge">⭐ ${r.stargazers_count}</span>
+        ${r.has_pages ? `<span class="badge good">Pages</span>` : ""}${r.fork ? `<span class="badge">Fork</span>` : ""}</button></li>`).join("")}</ul>`;
+    $$(".repo", box).forEach(b => b.onclick = () => loadRepo(b.dataset.o, b.dataset.n));
+    announce(`${repos.length} Projekte gefunden`);
+  } catch (err) { box.innerHTML = `<p class="res fail">${esc(err.message)}</p>`; }
+}
+
+async function loadRepo(owner, name) {
+  const box = $("#scanResult");
+  box.innerHTML = `<div class="progress" role="progressbar" aria-label="Projekt wird gelesen"><div class="bar"></div></div>`;
+  const r = await gh(`/repos/${e(owner)}/${e(name)}`).catch(err => { box.innerHTML = `<p class="res fail">${esc(err.message)}</p>`; });
+  if (!r) return;
+  const o = r.owner.login, br = r.default_branch;
+  let tree = [];
+  try { tree = (await gh(`/repos/${e(o)}/${e(r.name)}/git/trees/${e(br)}?recursive=1`)).tree || []; } catch {}
+  let pagesBase = null, pagesDir = "";
+  if (r.has_pages) {
+    pagesBase = r.name.toLowerCase() === `${o.toLowerCase()}.github.io` ? `https://${o.toLowerCase()}.github.io/` : `https://${o.toLowerCase()}.github.io/${r.name}/`;
+    try { const pg = await gh(`/repos/${e(o)}/${e(r.name)}/pages`); if (pg.html_url) pagesBase = pg.html_url.replace(/^http:/, "https:"); pagesDir = (pg.source?.path || "/").replace(/^\/|\/$/g, ""); }
+    catch { const hasRoot = tree.some(t => t.path === "index.html"), hasDocs = tree.some(t => t.path === "docs/index.html"); pagesDir = !hasRoot && hasDocs ? "docs" : ""; }
+  }
+  ST.pagesBase = pagesBase;
+  const skip = /(^|\/)(node_modules|vendor|\.git|dist\/assets)\//;
+  const idx = tree.filter(t => t.type === "blob" && /(^|\/)index\.html?$/i.test(t.path) && !skip.test(t.path)).map(t => t.path).slice(0, 80);
+  const maps = tree.filter(t => t.type === "blob" && /(^|\/)sitemap[^/]*\.xml$/i.test(t.path) && !skip.test(t.path)).map(t => t.path).slice(0, 10);
+  const folders = [...new Set(idx.map(p => p.includes("/") ? p.split("/")[0] : ""))].filter(Boolean);
+  const pagesUrl = p => { if (!pagesBase) return null; let rel = p; if (pagesDir) { if (!rel.startsWith(pagesDir + "/")) return null; rel = rel.slice(pagesDir.length + 1); } return pagesBase + rel.replace(/index\.html?$/i, ""); };
+  const previewUrl = p => `https://raw.githack.com/${o}/${r.name}/${br}/${p}`;
+
+  ST.repo = { kind: "github", owner: o, name: r.name, description: r.description || "", stars: r.stargazers_count, language: r.language,
+    topics: r.topics || [], url: r.html_url, avatar: r.owner.avatar_url, branch: br };
+  const srcs = [];
+  srcs.push({ label: "GitHub-Projektseite", url: r.html_url, note: "kann nicht im Rahmen angezeigt werden – in neuem Tab öffnen", noframe: true });
+  if (pagesBase) srcs.push({ label: "GitHub Pages (Startseite)", url: pagesBase, good: true });
+  if (r.homepage && r.homepage !== pagesBase) srcs.push({ label: "Webseite (aus den Projekt-Infos)", url: base(r.homepage) });
+  idx.forEach(p => { const u = pagesUrl(p); if (u && u !== pagesBase) srcs.push({ label: p, url: u, folder: p.split("/")[0], kind: "index" });
+    else if (!u) srcs.push({ label: p, url: `https://github.com/${o}/${r.name}/blob/${br}/${p}`, folder: p.includes("/") ? p.split("/")[0] : "", kind: "index", noframe: true, note: "nicht über Pages veröffentlicht" }); });
+
+  box.innerHTML = `
+    <div class="repohead"><img src="${esc(r.owner.avatar_url)}&s=96" alt="" width="48" height="48">
+      <div><b>${esc(o)} / ${esc(r.name)}</b><br><span class="muted">${esc(r.description || "Keine Beschreibung")}</span><br>
+      ${r.language ? `<span class="badge">${esc(r.language)}</span>` : ""}<span class="badge">⭐ ${r.stargazers_count}</span>
+      ${pagesBase ? `<span class="badge good">GitHub Pages</span>` : `<span class="badge">keine Pages-Seite</span>`}<span class="badge" id="langBadge">Sprache wird erkannt …</span></div></div>
+    <fieldset class="srcpick"><legend>Was soll angeschaut werden?</legend><div style="padding:10px 14px">
+      <div class="row wrap">
+        ${folders.length ? `<div class="field"><label for="srcFolder"><b>Ordner</b></label><select id="srcFolder"><option value="*">alle</option><option value="">nur oberste Ebene</option>${folders.map(f => `<option>${esc(f)}</option>`).join("")}</select></div>` : ""}
+        <div class="field"><label for="srcKind"><b>Art</b></label><select id="srcKind"><option value="*">alles</option><option value="index">nur index.html</option><option value="sitemap">nur aus sitemap.xml</option></select></div>
+      </div>
+      <p class="hint">${idx.length} <code>index.html</code> · ${maps.length} <code>sitemap.xml</code>${maps.length ? ` (${maps.map(esc).join(", ")})` : ""}</p>
+      <ul class="srclist" id="srcList"></ul></div></fieldset>`;
+
+  const draw = () => {
+    const fo = $("#srcFolder")?.value ?? "*", ki = $("#srcKind").value;
+    const list = srcs.filter(s => (ki === "*" || s.kind === ki || (!s.kind && ki === "*")) && (fo === "*" || !s.kind || (s.folder || "") === fo || (s.kind === "sitemap")));
+    $("#srcList").innerHTML = list.map((s, i) => `<li class="${s.url === ST.link ? "cur" : ""}"><span class="grow"><b>${esc(s.label)}</b><br><span class="muted small">${esc(s.url)}</span>
+      ${s.note ? `<br><span class="small muted">${esc(s.note)}</span>` : ""}</span>
+      ${s.noframe ? `<a class="btnlike small" href="${esc(s.url)}" target="_blank" rel="noopener">↗ Öffnen</a>` : `<button type="button" class="small" data-view="${i}">👁 Anschauen</button>`}
+      <button type="button" class="small" data-link="${i}" aria-pressed="${s.url === ST.link}">🔗 Als Link verwenden</button></li>`).join("") || `<li>Nichts gefunden.</li>`;
+    $$("[data-view]", $("#srcList")).forEach(b => b.onclick = () => { const s = list[+b.dataset.view]; preview(s.url); detectFromUrl(s.url); });
+    $$("[data-link]", $("#srcList")).forEach(b => b.onclick = () => { setLink(list[+b.dataset.link].url); draw(); toast("Link übernommen"); });
+  };
+  ST.drawSrc = draw;
+  $("#srcKind").onchange = draw; if ($("#srcFolder")) $("#srcFolder").onchange = draw;
+  setLink(pagesBase || (r.homepage ? base(r.homepage) : r.html_url));
+  draw();
+  ["s2", "s3", "s4", "s5", "s6"].forEach(show);
+  renderTexts(true);
+  if (pagesBase) preview(pagesBase);
+  announce(`Projekt ${r.name} geladen`);
+
+  // Sitemaps einlesen (raw.githubusercontent.com erlaubt Abrufe aus dem Browser)
+  for (const m of maps) {
+    try {
+      const xml = await (await fetch(raw(o, r.name, br, m))).text();
+      const locs = [...new DOMParser().parseFromString(xml, "application/xml").getElementsByTagName("loc")].map(n => n.textContent.trim()).filter(u => /^https?:/.test(u)).slice(0, 60);
+      locs.forEach(u => { if (!srcs.some(s => s.url === u)) srcs.push({ label: u.replace(/^https?:\/\/[^/]+/, "") || "/", url: u, kind: "sitemap", note: "aus " + m }); });
+    } catch {}
+  }
+  draw();
+  // Sprache: README + Beschreibung + Startseite
+  let txt = r.description || "", htmlLang = null;
+  try { const rd = await fetch(raw(o, r.name, br, "README.md")); if (rd.ok) txt += "\n" + (await rd.text()).replace(/```[\s\S]*?```/g, "").replace(/[#>*_`|[\]()-]/g, " "); } catch {}
+  if (pagesBase) { try { const h = htmlText(await (await fetch(pagesBase)).text()); htmlLang = h.lang; txt += "\n" + h.text.slice(0, 8000); } catch {} }
+  setLang(detect(txt), htmlLang);
+}
+
+async function detectFromUrl(url) {
+  try { const h = htmlText(await (await fetch(url)).text()); const d = detect(h.text); if (d || h.lang) setLang(d, h.lang, url); } catch {}
+}
+function setLang(d, htmlLang, url) {
+  const lang = d?.lang || (["de", "en"].includes(htmlLang) ? htmlLang : null);
+  const name = { de: "Deutsch", en: "Englisch" };
+  const badge = $("#langBadge");
+  const msg = lang ? `${name[lang]} erkannt${d ? ` (${d.share} % der erkannten Wörter)` : ""}${htmlLang ? `, Seite meldet lang="${htmlLang}"` : ""}${url ? " – " + url : ""}` : "Sprache nicht sicher erkannt";
+  if (badge) badge.textContent = lang ? `Sprache: ${name[lang]}` : "Sprache: ?";
+  $("#langInfo").textContent = msg;
+  if (lang && lang !== ST.lang) { ST.lang = lang; $("#txLang").value = lang; renderTexts(true); }
+}
+function setLink(u) { ST.link = u || ""; $("#txLink").value = ST.link; renderTexts(true); }
+
+// ------------------------------------------------------------ Ohne GitHub
+function freeApply() {
+  const t = $("#fTitle").value.trim(); if (!t) { $("#fTitle").focus(); toast("Bitte einen Titel eingeben"); return; }
+  ST.repo = { kind: "free", name: t, description: $("#fDesc").value.trim(), by: $("#fBy").value.trim(),
+    topics: $("#fTags").value.split(",").map(s => s.trim()).filter(Boolean), stars: null };
+  const l = $("#fLink").value.trim();
+  ["s3", "s4", "s5", "s6"].forEach(show);
+  if (l) { show("s2"); preview(base(l)); }
+  const d = detect(ST.repo.name + " " + ST.repo.description); if (d) { ST.lang = d.lang; $("#txLang").value = d.lang; }
+  setLink(l ? base(l) : "");
+  $("#h3").scrollIntoView({ block: "start" }); announce("Übernommen. Weiter mit Bildern und Videos.");
+}
+
+// ------------------------------------------------------------ Vorschau & Bildschirmfoto
+let DEV = 390;
+const DEVH = { 1440: 900, 820: 1180, 390: 844 };
+function preview(url) {
+  if (!url) return;
+  show("s2");
+  $("#pvUrl").value = url; $("#pvOpen").href = url;
+  const f = $("#pvFrame"); if (f.getAttribute("src") !== url) f.src = url;
+  $("#pvInfo").textContent = `Vorschau: ${url} · Breite ${DEV} px`;
+  fitPreview();
+}
+function fitPreview() {
+  const box = $("#pvBox"), f = $("#pvFrame"), sc = $("#pvScale");
+  const pe = box.parentElement, cs = getComputedStyle(pe);
+  const avail = Math.min(pe.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), DEV === 390 ? 420 : 2000);
+  const k = Math.min(1, avail / DEV);
+  f.style.width = DEV + "px"; f.style.height = DEVH[DEV] + "px";
+  sc.style.transform = `scale(${k})`;
+  const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1, hb = $(".top")?.getBoundingClientRect().height || 80;
+  box.style.width = DEV * k + "px"; box.style.height = Math.max(240, Math.min(DEVH[DEV] * k, (innerHeight - hb - 30) / z)) + "px";
+}
+addEventListener("resize", fitPreview);
+document.addEventListener("r2s-display", () => requestAnimationFrame(fitPreview));
+
+// Moderne Browser liefern die Position schon inklusive CSS-Zoom.
+const visualRect = el => el.getBoundingClientRect();
+async function screenshot() {
+  if (!navigator.mediaDevices?.getDisplayMedia) { toast("Dein Browser kann keine Bildschirmfotos aufnehmen. Nutze Win+Umschalt+S bzw. ⌘+Umschalt+4."); return; }
+  if (!$("#pvFrame").getAttribute("src")) { toast("Erst eine Seite anzeigen"); return; }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: "browser", frameRate: 5 }, audio: false, preferCurrentTab: true, selfBrowserSurface: "include", surfaceSwitching: "exclude" });
+  } catch { toast("Aufnahme abgebrochen"); return; }
+  try {
+    const box = $("#pvBox"); box.scrollIntoView({ block: "start" }); await sleep(150);
+    const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.srcObject = stream; await v.play();
+    await sleep(700);
+    const W = v.videoWidth, H = v.videoHeight;
+    const full = document.createElement("canvas"); full.width = W; full.height = H; full.getContext("2d").drawImage(v, 0, 0);
+    const surf = stream.getVideoTracks()[0].getSettings().displaySurface;
+    let out = full;
+    // Eigener Tab? Dann auf den Vorschau-Rahmen zuschneiden.
+    if (surf === "browser" && Math.abs(W / H - innerWidth / innerHeight) < 0.03) {
+      const rc = visualRect(box), k = W / innerWidth, b = 3;
+      const top = Math.max(rc.top, $(".top").getBoundingClientRect().bottom) + b, bottom = Math.min(rc.bottom, innerHeight) - b;
+      const left = Math.max(rc.left, 0) + b, right = Math.min(rc.right, innerWidth) - b;
+      const sx = left * k, sy = top * k, fx = (right - left) * k, fy = (bottom - top) * k;
+      if (fx > 20 && fy > 20) {
+        out = document.createElement("canvas");
+        out.width = Math.round(fx); out.height = Math.round(fy);
+        out.getContext("2d").drawImage(full, sx, sy, fx, fy, 0, 0, out.width, out.height);
+      }
+    }
+    const blob = await new Promise(r => out.toBlob(r, "image/png"));
+    const url = $("#pvUrl").value;
+    addMedia(blob, `bildschirmfoto-${DEV}px.png`, `Bildschirmfoto der Webseite ${url} in ${DEV === 390 ? "Handy" : DEV === 820 ? "Tablet" : "Desktop"}-Ansicht`, "shot");
+    toast("📸 Bildschirmfoto zur Auswahl hinzugefügt"); show("s3");
+  } finally { stream.getTracks().forEach(t => t.stop()); }
+}
+
+// ------------------------------------------------------------ Medien
+let MID = 0;
+async function addMedia(blob, name, alt = "", source = "upload") {
+  const kind = blob.type.startsWith("video") ? "video" : "image";
+  const m = { id: ++MID, kind, name, blob, url: URL.createObjectURL(blob), alt, source };
+  if (kind === "image") { try { const b = await createImageBitmap(blob); m.w = b.width; m.h = b.height; b.close?.(); } catch {} }
+  ST.media.push(m); renderMedia(); fillStudioSelect();
+}
+function renderMedia() {
+  const ul = $("#mediaList");
+  $("#selCount").textContent = ST.media.length ? `(${ST.media.length})` : "";
+  ul.innerHTML = ST.media.map((m, i) => `<li data-id="${m.id}"><span class="n">${i + 1}</span>
+    <button type="button" class="thumbbtn" data-big="${m.id}" aria-label="${esc(m.name)} groß anzeigen">${m.kind === "video" ? `<video src="${m.url}" muted preload="metadata"></video>` : `<img src="${m.url}" alt="">`}</button>
+    <div><div class="lbl">${esc(m.name)}${m.w ? ` · ${m.w}×${m.h}` : ""} · ${(m.blob.size / 1024 / 1024).toFixed(2)} MB${m.kind === "video" ? " · Video" : ""}</div>
+      <label class="sr-only" for="alt${m.id}">Bildbeschreibung für ${esc(m.name)}</label>
+      <textarea id="alt${m.id}" rows="2" data-alt="${m.id}" placeholder="Bildbeschreibung (Alt-Text): Was ist zu sehen?">${esc(m.alt)}</textarea></div>
+    <div class="btns"><button type="button" class="small" data-mv="-1" aria-label="Nach oben">↑</button><button type="button" class="small" data-mv="1" aria-label="Nach unten">↓</button>
+      <button type="button" class="small" data-dl aria-label="Herunterladen">⬇</button><button type="button" class="small" data-rm aria-label="Entfernen">✕</button></div></li>`).join("")
+    || `<li class="muted" style="display:block">Noch nichts ausgewählt. Erzeuge eine Karte, mach ein Bildschirmfoto oder füge eigene Dateien hinzu.</li>`;
+  $$("[data-alt]", ul).forEach(t => t.oninput = () => { ST.media.find(m => m.id === +t.dataset.alt).alt = t.value; });
+  $$("[data-big]", ul).forEach(b => b.onclick = () => { const m = ST.media.find(x => x.id === +b.dataset.big);
+    $("#viewBody").innerHTML = m.kind === "video" ? `<video src="${m.url}" controls autoplay></video>` : `<img src="${m.url}" alt="${esc(m.alt)}">`; $("#dlgView").showModal(); });
+  $$("li[data-id]", ul).forEach(li => {
+    const id = +li.dataset.id, i = ST.media.findIndex(m => m.id === id);
+    $$("[data-mv]", li).forEach(b => b.onclick = () => { const j = i + +b.dataset.mv; if (j < 0 || j >= ST.media.length) return;
+      [ST.media[i], ST.media[j]] = [ST.media[j], ST.media[i]]; renderMedia(); $(`li[data-id="${id}"] [data-mv="${b.dataset.mv}"]`)?.focus(); announce(`Position ${j + 1}`); });
+    $("[data-dl]", li).onclick = () => download(ST.media[i].blob, ST.media[i].name);
+    $("[data-rm]", li).onclick = () => { URL.revokeObjectURL(ST.media[i].url); ST.media.splice(i, 1); renderMedia(); fillStudioSelect(); announce("Entfernt"); };
+  });
+}
+function addFiles(files) { [...files].filter(f => /^(image|video)\//.test(f.type)).forEach(f => addMedia(f, f.name)); }
+function download(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+
+// ------------------------------------------------------------ Zeichnen: Karte & Studio
+const FONT = "'Atkinson Hyperlegible', system-ui, sans-serif";
+async function fontsReady(fam = FONT, px = 60) { try { await document.fonts.load(`700 ${px}px ${fam}`); await document.fonts.load(`400 ${px}px ${fam}`); } catch {} }
+function wrap(g, text, maxW, maxLines = 99) {
+  const out = [];
+  for (const para of String(text).split("\n")) {
+    let line = "";
+    for (const w of para.split(/\s+/)) {
+      const t = line ? line + " " + w : w;
+      if (g.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; }
+    }
+    out.push(line);
+  }
+  if (out.length > maxLines) { const o = out.slice(0, maxLines); o[maxLines - 1] = o[maxLines - 1].replace(/\s*\S*$/, "") + " …"; return o; }
+  return out;
+}
+function loadImg(src, cors = true) { return new Promise((res, rej) => { const i = new Image(); if (cors) i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+
+async function makeCard() {
+  if (!ST.repo) { toast("Erst in Schritt 1 ein Projekt wählen"); return; }
+  const [W, H] = $("#cardFmt").value.split("x").map(Number), r = ST.repo, u = Math.min(W, H) / 1080, wide = W > H;
+  await fontsReady();
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  const grd = g.createLinearGradient(0, 0, W, H); grd.addColorStop(0, "#0d1117"); grd.addColorStop(1, "#1f2a44"); g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#9a9aff"; g.fillRect(0, 0, W, 14 * u);
+  const pad = (wide ? 70 : 90) * u; let y = pad + 30 * u;
+  const story = H / W > 1.7; if (story) y += 160 * u;
+  if (r.avatar) { try { const im = await loadImg(r.avatar + "&s=200"); const s = 110 * u; g.save(); g.beginPath(); g.arc(pad + s / 2, y + s / 2, s / 2, 0, Math.PI * 2); g.clip(); g.drawImage(im, pad, y, s, s); g.restore();
+    g.fillStyle = "#c9d1d9"; g.font = `400 ${40 * u}px ${FONT}`; g.textBaseline = "middle"; g.fillText(r.owner || "", pad + s + 28 * u, y + s / 2); y += s + 50 * u; } catch {} }
+  else if (r.by) { g.fillStyle = "#c9d1d9"; g.font = `400 ${40 * u}px ${FONT}`; g.textBaseline = "top"; g.fillText(r.by, pad, y); y += 80 * u; }
+  g.textBaseline = "top"; g.fillStyle = "#ffffff";
+  let fs = (wide ? 84 : 104) * u; g.font = `700 ${fs}px ${FONT}`;
+  while (g.measureText(r.name).width > W - 2 * pad && fs > 48 * u) { fs -= 4 * u; g.font = `700 ${fs}px ${FONT}`; }
+  for (const l of wrap(g, r.name, W - 2 * pad, 2)) { g.fillText(l, pad, y); y += fs * 1.15; }
+  y += 24 * u;
+  g.fillStyle = "#e6edf3"; const ds = (wide ? 40 : 50) * u; g.font = `400 ${ds}px ${FONT}`;
+  const maxDescLines = Math.max(2, Math.floor((H - y - (wide ? 150 : 260) * u - (story ? 300 * u : 0)) / (ds * 1.35)));
+  for (const l of wrap(g, r.description || "", W - 2 * pad, maxDescLines)) { g.fillText(l, pad, y); y += ds * 1.35; }
+  const meta = [r.stars != null ? `⭐ ${r.stars}` : "", r.language || "", ...(r.kind === "free" ? (r.topics || []).slice(0, 3).map(t => "#" + t.replace(/^#/, "")) : [])].filter(Boolean).join("   ·   ");
+  const bottom = H - pad - (story ? 260 * u : 0);
+  g.font = `700 ${40 * u}px ${FONT}`; g.fillStyle = "#9a9aff";
+  const link = ST.link.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  if (link) { const ll = wrap(g, "🔗 " + link, W - 2 * pad, 2); ll.reverse().forEach((l, i) => g.fillText(l, pad, bottom - 40 * u * (i + 1) * 1.2)); }
+  if (meta) { g.font = `400 ${38 * u}px ${FONT}`; g.fillStyle = "#c9d1d9"; g.fillText(meta, pad, bottom - (link ? 150 : 50) * u); }
+  const blob = await new Promise(res => c.toBlob(res, "image/png"));
+  await addMedia(blob, `karte-${r.name.replace(/[^\w-]+/g, "-").toLowerCase()}-${W}x${H}.png`,
+    `Grafik: ${r.name}${r.description ? ". " + r.description.replace(/[.!?]\s*$/, "") : ""}${link ? ". Link: " + link : ""}`, "card");
+  toast("🖼 Karte zur Auswahl hinzugefügt"); announce("Karte erzeugt");
+}
+
+function fillStudioSelect() {
+  const s = $("#stImg"), cur = s.value;
+  s.innerHTML = `<option value="">– ohne Bild (Farbverlauf) –</option>` + ST.media.filter(m => m.kind === "image").map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("");
+  if (!s.dataset.touched && s.options.length > 1) s.selectedIndex = s.options.length - 1; else if ([...s.options].some(o => o.value === cur)) s.value = cur;
+  drawStudio();
+}
+const lumOf = h => { const n = parseInt(h.slice(1), 16), L = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * L(n >> 16 & 255) + 0.7152 * L(n >> 8 & 255) + 0.0722 * L(n & 255); };
+const ratio = (a, b) => { const x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+let stTimer;
+function drawStudio() { clearTimeout(stTimer); stTimer = setTimeout(drawStudioNow, 30); }
+async function drawStudioNow() {
+  const c = $("#stCanvas"), [W, H] = $("#stFmt").value.split("x").map(Number); c.width = W; c.height = H;
+  const g = c.getContext("2d"), fam = $("#stFont").value, size = +$("#stSize").value * (Math.min(W, H) / 1080);
+  $("#stSizeOut").textContent = $("#stSize").value + " px"; $("#stAlphaOut").textContent = Math.round($("#stAlpha").value * 100) + " %";
+  await fontsReady(fam, size);
+  const m = ST.media.find(x => x.id === +$("#stImg").value);
+  if (m) {
+    let im; try { im = await createImageBitmap(m.blob); } catch {}
+    if (im) {
+      const cover = Math.max(W / im.width, H / im.height), contain = Math.min(W / im.width, H / im.height);
+      if ($("#stFit").value === "cover") { g.drawImage(im, (W - im.width * cover) / 2, (H - im.height * cover) * 0.3, im.width * cover, im.height * cover); }
+      else { g.filter = "blur(30px) brightness(.6)"; g.drawImage(im, (W - im.width * cover) / 2, (H - im.height * cover) / 2, im.width * cover, im.height * cover); g.filter = "none";
+        g.drawImage(im, (W - im.width * contain) / 2, (H - im.height * contain) / 2, im.width * contain, im.height * contain); }
+    }
+  } else { const grd = g.createLinearGradient(0, 0, W, H); grd.addColorStop(0, "#4b4bc8"); grd.addColorStop(1, "#0d1117"); g.fillStyle = grd; g.fillRect(0, 0, W, H); }
+  const text = $("#stText").value.trim(), col = $("#stColor").value, boxc = $("#stBox").value, alpha = +$("#stAlpha").value;
+  const r = ratio(col, boxc);
+  $("#stContrast").innerHTML = text ? `Kontrast Text zu Kasten: <b>${r.toFixed(1)} : 1</b> ${r >= 4.5 && alpha >= 0.6 ? `<span class="badge good">gut lesbar</span>` : r >= 3 && alpha >= 0.6 ? `<span class="badge ok">grenzwertig</span>` : `<span class="badge bad">schlecht lesbar</span>`}${alpha < 0.6 ? " – der Kasten ist sehr durchsichtig, die Lesbarkeit hängt vom Bild ab." : ""}` : "";
+  if (!text) return;
+  g.font = `700 ${size}px ${fam}`; g.textBaseline = "top";
+  const story = H / W > 1.7, safeT = H * (story ? 0.14 : 0.06), safeB = H * (story ? 0.2 : 0.06);
+  const lines = wrap(g, text, W * 0.84 - size), lh = size * 1.25, pad = size * 0.45;
+  const bw = Math.min(W * 0.9, Math.max(...lines.map(l => g.measureText(l).width)) + pad * 2), bh = lines.length * lh + pad * 2 - (lh - size);
+  const pos = $("#stPos").value, y = pos === "top" ? safeT : pos === "middle" ? (H - bh) / 2 : H - safeB - bh, x = (W - bw) / 2;
+  g.globalAlpha = alpha; g.fillStyle = boxc; g.beginPath(); g.roundRect ? g.roundRect(x, y, bw, bh, size * 0.3) : g.rect(x, y, bw, bh); g.fill(); g.globalAlpha = 1;
+  g.fillStyle = col; g.textAlign = "center"; lines.forEach((l, i) => g.fillText(l, W / 2, y + pad + i * lh)); g.textAlign = "left";
+}
+async function studioBlob() { await drawStudioNow(); return new Promise(r => $("#stCanvas").toBlob(r, "image/png")); }
+
+// ------------------------------------------------------------ Texte & Plattformen
+function renderPlatforms() {
+  $("#platList").innerHTML = PLATS.map(p => `<li class="plat ${ST.sel.has(p.id) ? "on" : ""}"><label><input type="checkbox" data-plat="${p.id}" ${ST.sel.has(p.id) ? "checked" : ""}>
+    <span aria-hidden="true">${p.icon}</span> <span class="pname">${p.name}</span> <span class="kind">${p.direct ? (hasAcc(p.id) ? "🔑 postet direkt" : "🔑 möglich · sonst Teilen-Fenster") : p.share ? "Teilen-Fenster" : "von Hand"}</span></label>
+    ${p.info ? `<span class="info">${p.info}</span>` : ""}</li>`).join("");
+  $$("[data-plat]").forEach(c => c.onchange = () => { c.checked ? ST.sel.add(c.dataset.plat) : ST.sel.delete(c.dataset.plat); c.closest(".plat").classList.toggle("on", c.checked); renderTexts(); });
+}
+function renderTexts(regen) {
+  if (!ST.repo) return;
+  if (regen) for (const p of PLATS) ST.texts[p.id] = tpl(p.id, ST.repo, ST.link, ST.lang);
+  const box = $("#texts");
+  box.innerHTML = PLATS.filter(p => ST.sel.has(p.id)).map(p => `<div class="tbox"><div class="head"><label for="tx-${p.id}"><b>${p.icon} ${p.name}</b></label>
+      <span class="cnt" id="cnt-${p.id}"></span></div>
+    <textarea id="tx-${p.id}" data-tx="${p.id}" rows="8">${esc(ST.texts[p.id] || "")}</textarea>
+    <div class="acts"><button type="button" class="small" data-copy="${p.id}">📋 Kopieren</button></div></div>`).join("") || `<p class="hint">Wähle oben mindestens eine Plattform.</p>`;
+  $$("[data-tx]", box).forEach(t => { const upd = () => { ST.texts[t.dataset.tx] = t.value; const n = count(t.dataset.tx, t.value), lim = P[t.dataset.tx].lim, el = $("#cnt-" + t.dataset.tx);
+    el.textContent = `${n} / ${lim}`; el.classList.toggle("over", n > lim); }; t.oninput = upd; upd(); });
+  $$("[data-copy]", box).forEach(b => b.onclick = () => copy(ST.texts[b.dataset.copy]));
+}
+async function copy(t) { try { await navigator.clipboard.writeText(t); toast("📋 Text kopiert"); announce("Text kopiert"); } catch { toast("Kopieren nicht möglich – bitte markieren und Strg+C drücken"); } }
+
+// ------------------------------------------------------------ Bild für Upload vorbereiten
+async function asJpeg(blob, maxBytes = 950000, maxDim = 2000) {
+  if (blob.size <= maxBytes && /jpe?g|png|webp/.test(blob.type)) return blob;
+  const im = await createImageBitmap(blob);
+  let k = Math.min(1, maxDim / Math.max(im.width, im.height)), q = 0.9, out;
+  for (let i = 0; i < 10; i++) {
+    const c = new OffscreenCanvas(Math.round(im.width * k), Math.round(im.height * k)); const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    out = await c.convertToBlob({ type: "image/jpeg", quality: q });
+    if (out.size <= maxBytes) break;
+    if (q > 0.7) q -= 0.1; else k *= 0.85;
+  }
+  return out;
+}
+const images = () => ST.media.filter(m => m.kind === "image");
+const videos = () => ST.media.filter(m => m.kind === "video");
+async function jfetch(url, opt = {}) {
+  let r;
+  try { r = await fetch(url, opt); }
+  catch { throw new Error("Keine Verbindung. Die Instanz erlaubt eventuell keine Anfragen von anderen Webseiten (CORS), oder die Adresse stimmt nicht."); }
+  const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch {}
+  if (!r.ok) throw new Error((j && (j.error_description || j.error || j.message)) || `Fehler ${r.status}`);
+  return j ?? txt;
+}
+
+// ------------------------------------------------------------ Direkt posten
+const POST = {
+  async mastodon(text, test) {
+    const b = base(acc("mastodon.url")), H = { Authorization: "Bearer " + acc("mastodon.token") };
+    if (test) { const me = await jfetch(b + "/api/v1/accounts/verify_credentials", { headers: H }); return `Angemeldet als @${me.acct}`; }
+    const vids = videos(), list = vids.length ? vids.slice(0, 1) : images().slice(0, 4), ids = [];
+    for (const m of list) {
+      const fd = new FormData(); fd.append("file", m.blob, m.name); if (m.alt) fd.append("description", m.alt.slice(0, 1500));
+      let md = await jfetch(b + "/api/v2/media", { method: "POST", headers: H, body: fd });
+      for (let i = 0; !md.url && i < 60; i++) { await sleep(2000); md = await jfetch(b + "/api/v1/media/" + md.id, { headers: H }); }
+      ids.push(md.id);
+    }
+    const st = await jfetch(b + "/api/v1/statuses", { method: "POST", headers: { ...H, "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
+      body: JSON.stringify({ status: text, media_ids: ids, language: ST.lang }) });
+    return st.url;
+  },
+  async bluesky(text, test) {
+    const pds = base(acc("bluesky.pds") || "https://bsky.social");
+    const s = await jfetch(pds + "/xrpc/com.atproto.server.createSession", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identifier: acc("bluesky.handle").replace(/^@/, ""), password: acc("bluesky.pass") }) });
+    if (test) return `Angemeldet als @${s.handle}`;
+    const H = { Authorization: "Bearer " + s.accessJwt };
+    const imgs = [];
+    for (const m of images().slice(0, 4)) {
+      const j = await asJpeg(m.blob);
+      const up = await jfetch(pds + "/xrpc/com.atproto.repo.uploadBlob", { method: "POST", headers: { ...H, "Content-Type": j.type }, body: j });
+      imgs.push({ alt: (m.alt || "").slice(0, 2000), image: up.blob, ...(m.w ? { aspectRatio: { width: m.w, height: m.h } } : {}) });
+    }
+    const enc = new TextEncoder(), bpos = i => enc.encode(text.slice(0, i)).length, facets = [];
+    for (const mm of text.matchAll(/https?:\/\/[^\s)\]]+/g)) { const u = mm[0].replace(/[.,;:!?]+$/, "");
+      facets.push({ index: { byteStart: bpos(mm.index), byteEnd: bpos(mm.index + u.length) }, features: [{ $type: "app.bsky.richtext.facet#link", uri: u }] }); }
+    for (const mm of text.matchAll(/(^|\s)#([\p{L}\p{N}_]+)/gu)) { const st = mm.index + mm[1].length;
+      facets.push({ index: { byteStart: bpos(st), byteEnd: bpos(st + 1 + mm[2].length) }, features: [{ $type: "app.bsky.richtext.facet#tag", tag: mm[2] }] }); }
+    const record = { $type: "app.bsky.feed.post", text, createdAt: new Date().toISOString(), langs: [ST.lang], facets };
+    if (imgs.length) record.embed = { $type: "app.bsky.embed.images", images: imgs };
+    const res = await jfetch(pds + "/xrpc/com.atproto.repo.createRecord", { method: "POST", headers: { ...H, "Content-Type": "application/json" },
+      body: JSON.stringify({ repo: s.did, collection: "app.bsky.feed.post", record }) });
+    return `https://bsky.app/profile/${s.handle}/post/${res.uri.split("/").pop()}`;
+  },
+  async misskey(text, test) {
+    const b = base(acc("misskey.url")), i = acc("misskey.token"), J = { "Content-Type": "application/json" };
+    if (test) { const me = await jfetch(b + "/api/i", { method: "POST", headers: J, body: JSON.stringify({ i }) }); return `Angemeldet als @${me.username}`; }
+    const ids = [];
+    for (const m of ST.media.slice(0, 16)) {
+      const fd = new FormData(); fd.append("i", i); fd.append("file", m.blob, m.name); if (m.alt) fd.append("comment", m.alt.slice(0, 512));
+      ids.push((await jfetch(b + "/api/drive/files/create", { method: "POST", body: fd })).id);
+    }
+    const n = await jfetch(b + "/api/notes/create", { method: "POST", headers: J, body: JSON.stringify({ i, text, ...(ids.length ? { fileIds: ids } : {}) }) });
+    return `${b}/notes/${n.createdNote.id}`;
+  },
+  async lemmy(text, test) {
+    const b = base(acc("lemmy.url")), J = { "Content-Type": "application/json" };
+    const login = await jfetch(b + "/api/v3/user/login", { method: "POST", headers: J, body: JSON.stringify({ username_or_email: acc("lemmy.user"), password: acc("lemmy.pass") }) });
+    if (!login.jwt) throw new Error("Anmeldung fehlgeschlagen (eventuell E-Mail-Bestätigung oder Zwei-Faktor nötig).");
+    const H = { Authorization: "Bearer " + login.jwt };
+    const cm = await jfetch(b + "/api/v3/community?name=" + e(acc("lemmy.community").replace(/^!/, "")), { headers: H });
+    const cid = cm.community_view.community.id;
+    if (test) return `Angemeldet, Community „${cm.community_view.community.title}“ gefunden`;
+    const lines = text.split("\n"), name = lines[0].slice(0, 200).trim() || ST.repo?.name || "Beitrag";
+    let body = lines.slice(1).join("\n").trim(), url = ST.link || undefined;
+    for (const m of images().slice(0, 4)) {
+      try { const fd = new FormData(); fd.append("images[]", m.blob, m.name);
+        const up = await jfetch(b + "/pictrs/image", { method: "POST", headers: H, body: fd });
+        const f = up.files?.[0]?.file; if (f) { const iu = `${b}/pictrs/image/${f}`; if (!url) url = iu; else body += `\n\n![${(m.alt || "").replace(/[\]\n]/g, " ")}](${iu})`; } } catch {}
+    }
+    const p = await jfetch(b + "/api/v3/post", { method: "POST", headers: { ...H, ...J }, body: JSON.stringify({ name, community_id: cid, body: body || undefined, url, language_id: undefined }) });
+    return p.post_view.post.ap_id;
+  },
+};
+
+async function publish() {
+  const res = $("#results"); res.innerHTML = "";
+  const sel = PLATS.filter(p => ST.sel.has(p.id));
+  if (!sel.length) { toast("Bitte mindestens eine Plattform wählen"); return; }
+  const btn = $("#btnPublish"); btn.disabled = true;
+  for (const p of sel) {
+    const text = ST.texts[p.id] || "", row = document.createElement("div"); row.className = "res"; res.append(row);
+    if (p.direct && hasAcc(p.id)) {
+      row.innerHTML = `${p.icon} <b>${p.name}</b>: wird gepostet …`;
+      try { const url = await POST[p.id](text); row.className = "res ok"; row.innerHTML = `${p.icon} <b>${p.name}</b>: ✓ veröffentlicht${url ? ` – <a href="${esc(url)}" target="_blank" rel="noopener">Beitrag ansehen</a>` : ""}`; announce(`${p.name} veröffentlicht`); }
+      catch (err) { row.className = "res fail"; row.innerHTML = `${p.icon} <b>${p.name}</b>: ✗ ${esc(err.message)}`; announce(`${p.name} fehlgeschlagen`); }
+      continue;
+    }
+    const url = p.share ? p.share(text, ST.link) : p.open;
+    row.className = "res info";
+    const need = p.info ? ` <span class="muted small">(${esc(p.info)})</span>` : "";
+    row.innerHTML = `${p.icon} <b>${p.name}</b>${need}<div class="acts"><button type="button" class="small" data-c>📋 Text kopieren</button>
+      ${url ? `<a class="btnlike small" href="${esc(url)}" target="_blank" rel="noopener">↗ ${p.share ? "Teilen-Fenster öffnen" : "Seite öffnen"}</a>` : ""}
+      ${ST.media.length && !p.direct ? `<span class="small muted">Bilder/Videos dort selbst hochladen (ZIP-Download).</span>` : ""}</div>`;
+    $("[data-c]", row).onclick = () => copy(text);
+  }
+  btn.disabled = false;
+}
+
+// ------------------------------------------------------------ ZIP (ohne Bibliothek, unkomprimiert)
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+async function zip(files) {
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const d = new Date(), dt = ((d.getFullYear() - 1980) << 25) | ((d.getMonth() + 1) << 21) | (d.getDate() << 16) | (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const f of files) {
+    const data = f.data instanceof Blob ? new Uint8Array(await f.data.arrayBuffer()) : enc.encode(f.data), name = enc.encode(f.name), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint32(10, dt, true);
+    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(h, name, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint32(12, dt, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    cen.push(c, name); off += 30 + name.length + data.length;
+  }
+  const cs = cen.reduce((s, p) => s + p.byteLength, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cs, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, end], { type: "application/zip" });
+}
+async function exportZip() {
+  if (!ST.repo) { toast("Erst in Schritt 1 etwas auswählen"); return; }
+  const files = [], safe = s => s.replace(/[^\w.\-äöüÄÖÜß]+/g, "-");
+  ST.media.forEach((m, i) => files.push({ name: `medien/${String(i + 1).padStart(2, "0")}-${safe(m.name)}`, data: m.blob }));
+  PLATS.filter(p => ST.sel.has(p.id)).forEach(p => files.push({ name: `texte/${p.id}.txt`, data: ST.texts[p.id] || "" }));
+  const alts = ST.media.map((m, i) => `${i + 1}. ${m.name}\n   Bildbeschreibung: ${m.alt || "(keine)"}`).join("\n");
+  files.push({ name: "LIESMICH.txt", data: `repo2social Lite – Export\n${"=".repeat(26)}\n\nProjekt: ${ST.repo.name}\nLink: ${ST.link || "-"}\nSprache: ${ST.lang}\nErstellt: ${new Date().toLocaleString("de-DE")}\n\nmedien/  Bilder und Videos in der Reihenfolge des Beitrags\ntexte/   ein Text pro Plattform\n\nBildbeschreibungen (Alt-Texte):\n${alts || "(keine Medien)"}\n\nErstellt mit repo2social von @schelter87 – https://github.com/schelter87/repo2social\n`.replace(/\n/g, "\r\n") });
+  download(await zip(files), `repo2social-${safe(ST.repo.name).toLowerCase()}.zip`);
+  announce("ZIP-Datei wird heruntergeladen");
+}
+
+// ------------------------------------------------------------ Start
+document.addEventListener("DOMContentLoaded", () => {
+  $("#scanForm").onsubmit = scan;
+  $$("input[name=mode]").forEach(r => r.onchange = () => { const free = r.value === "free" && r.checked; $("#freeBox").classList.toggle("hidden", !free); $("#ghBox").classList.toggle("hidden", free); });
+  $("#btnFree").onclick = freeApply;
+  $("#pvForm").onsubmit = ev => { ev.preventDefault(); const u = base($("#pvUrl").value); preview(u); detectFromUrl(u); };
+  $$("[data-dev]").forEach(b => b.onclick = () => { DEV = +b.dataset.dev; $$("[data-dev]").forEach(x => x.setAttribute("aria-pressed", x === b)); preview($("#pvUrl").value || ""); fitPreview(); });
+  $("#btnShot").onclick = screenshot;
+  $("#btnCard").onclick = makeCard;
+  $("#btnPickFiles").onclick = () => $("#fileInput").click();
+  $("#fileInput").onchange = ev => { addFiles(ev.target.files); ev.target.value = ""; };
+  const drop = $("#drop");
+  drop.ondragover = ev => { ev.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = ev => { ev.preventDefault(); drop.classList.remove("over"); addFiles(ev.dataTransfer.files); };
+  document.addEventListener("paste", ev => { if (ev.target.closest?.("input,textarea")) return; const f = [...(ev.clipboardData?.files || [])]; if (f.length) { addFiles(f); toast("Eingefügt"); } });
+  $("#stImg").addEventListener("change", () => $("#stImg").dataset.touched = "1");
+  ["stImg", "stFmt", "stFit", "stPos", "stText", "stSize", "stFont", "stColor", "stBox", "stAlpha"].forEach(id => $("#" + id).addEventListener("input", drawStudio));
+  $("#btnStAdd").onclick = async () => { const t = $("#stText").value.trim(); await addMedia(await studioBlob(), `studio-${$("#stFmt").value}.png`, t ? `Bild mit Text: ${t}` : "", "studio"); toast("➕ Zur Auswahl hinzugefügt"); };
+  $("#btnStDl").onclick = async () => download(await studioBlob(), `studio-${$("#stFmt").value}.png`);
+  $("#txLang").onchange = () => { ST.lang = $("#txLang").value; renderTexts(true); };
+  $("#txLink").onchange = () => { ST.link = $("#txLink").value.trim(); renderTexts(true); ST.drawSrc?.(); };
+  $("#btnTexts").onclick = () => { renderTexts(true); toast("Texte neu erzeugt"); };
+  $("#btnPublish").onclick = publish;
+  $("#btnZip").onclick = exportZip;
+  // Dialoge
+  $$("dialog [data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+  $("#dlgView").addEventListener("click", ev => { if (ev.target.id === "dlgView") ev.target.close(); });
+  $("#btnAccounts").onclick = () => { $$("[data-acc]").forEach(i => i.value = ACC[i.dataset.acc] || ""); $("#accRemember").checked = remembered(); $("#accStatus").textContent = ""; $("#dlgAccounts").showModal(); };
+  $$("[data-acc]").forEach(i => i.oninput = () => { ACC[i.dataset.acc] = i.value; saveAcc(); renderPlatforms(); });
+  $("#accRemember").onchange = saveAcc;
+  $("#btnAccForget").onclick = () => { ACC = {}; try { localStorage.removeItem(ACC_KEY); sessionStorage.removeItem(ACC_KEY); } catch {} $$("[data-acc]").forEach(i => i.value = ""); $("#accRemember").checked = false; renderPlatforms(); $("#accStatus").textContent = "Alle Zugangsdaten gelöscht."; };
+  $$("[data-test]").forEach(b => b.onclick = async () => {
+    const id = b.dataset.test, st = $("#accStatus");
+    if (!hasAcc(id)) { st.textContent = `${P[id].name}: bitte erst alle Felder ausfüllen.`; return; }
+    st.textContent = `${P[id].name}: teste …`;
+    try { st.textContent = `✓ ${P[id].name}: ${await POST[id]("", true)}`; } catch (err) { st.textContent = `✗ ${P[id].name}: ${err.message}`; }
+  });
+  renderPlatforms(); renderMedia(); fillStudioSelect(); fitPreview();
+  const q = new URLSearchParams(location.search).get("repo"); if (q) { $("#scanInput").value = q; scan(); }
+});
+})();
+
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="brand"><span aria-hidden="true">🚀</span> <b>repo2social</b> <span class="pill-lite">Lite</span> <span class="muted">im Browser, ohne Installation</span></div>
+  <nav aria-label="Werkzeuge">
+    <button type="button" class="btn-display" id="btnDisplay" aria-haspopup="dialog" title="Anzeige &amp; Barrierefreiheit (Alt+Umschalt+A)">⚙️ Anzeige</button>
+    <button type="button" id="btnTheme" aria-pressed="false" title="Hell/Dunkel umschalten (Alt+Umschalt+D)">☀️ <span>Hell</span></button>
+    <div class="zoomgrp" role="group" aria-label="Zoom">
+      <button type="button" id="zoomOut" aria-label="Verkleinern" title="Verkleinern (Alt+Umschalt+−)">A−</button>
+      <button type="button" id="zoomReset" aria-label="Zoom auf 100 Prozent zurücksetzen" title="Zoom zurücksetzen (Alt+Umschalt+0)"><output id="zoomVal">100 %</output></button>
+      <button type="button" id="zoomIn" aria-label="Vergrößern" title="Vergrößern (Alt+Umschalt++)">A+</button>
+    </div>
+    <button type="button" id="btnAccounts" aria-haspopup="dialog">🔑 Konten</button>
+    <a class="navlink" href="../">ℹ️ Über</a>
+    <a class="navlink" href="https://github.com/schelter87/repo2social/issues/new/choose" rel="noopener">💬 Feedback</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="lite-note" aria-labelledby="hNote">
+    <h2 id="hNote">ℹ️ Das ist die Lite-Version</h2>
+    <p>Sie läuft komplett in deinem Browser. Du musst nichts installieren. Es gibt keinen Server, kein Tracking und keine Cookies. Deine Zugangsdaten gehen nur direkt an die jeweilige Plattform.</p>
+    <details>
+      <summary>Was die Lite-Version kann und was nicht</summary>
+      <div class="cols">
+        <div><h3>✅ Kann</h3><ul>
+          <li>GitHub-Projekte einlesen: Beschreibung, Sprache, <code>index.html</code>, <code>sitemap.xml</code>, Ordner</li>
+          <li>Webseiten in Desktop-, Tablet- und Handy-Breite anschauen</li>
+          <li>Bildschirmfotos über die Bildschirmfreigabe deines Browsers</li>
+          <li>Projekt-Karten und Bilder mit Text (Studio) erstellen</li>
+          <li>Eigene Fotos und Videos hinzufügen, mit Bildbeschreibung</li>
+          <li>Texte für 20 Plattformen, Deutsch oder Englisch</li>
+          <li>Direkt posten auf Mastodon, Bluesky, Misskey und Lemmy</li>
+          <li>Alles als ZIP herunterladen</li>
+        </ul></div>
+        <div><h3>❌ Nur in der Vollversion</h3><ul>
+          <li>Automatische Screenshots mit Lesbarkeits-Prüfung</li>
+          <li>Kurzvideos und Twitch-/Reels-Storys aus dem Studio</li>
+          <li>Direkt posten auf Threads, Instagram, LinkedIn, TikTok, PeerTube, Pixelfed, Telegram, Discord und X</li>
+          <li>Link-Kürzer, KI-Texte, Projekte speichern</li>
+        </ul>
+        <p><a href="https://github.com/schelter87/repo2social/releases/latest">Vollversion kostenlos herunterladen</a></p></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 1 · Quelle -->
+  <section class="step" id="s1" aria-labelledby="h1">
+    <h2 id="h1"><span class="num" aria-hidden="true">1</span> Was möchtest du teilen?</h2>
+    <div class="seg modepick" role="radiogroup" aria-label="Art des Beitrags">
+      <label class="check"><input type="radio" name="mode" value="github" checked> 🐙 Ein GitHub-Projekt</label>
+      <label class="check"><input type="radio" name="mode" value="free"> ✏️ Etwas anderes (ohne GitHub): eigene Fotos, Videos, Webseite, Ankündigung …</label>
+    </div>
+    <div id="ghBox">
+      <form id="scanForm" class="row" role="search">
+        <label for="scanInput" class="sr-only">GitHub-Benutzername oder Repo-Link</label>
+        <input id="scanInput" placeholder="Benutzername (z. B. schelter87) oder Repo-Link (https://github.com/owner/repo)" autocomplete="off" required>
+        <button class="primary" type="submit">Suchen</button>
+      </form>
+      <p class="hint">Ohne Anmeldung erlaubt GitHub 60 Abfragen pro Stunde. Das reicht für mehrere Projekte.</p>
+      <div id="scanResult" aria-live="polite"></div>
+    </div>
+    <div id="freeBox" class="hidden">
+      <div class="dgrid">
+        <div class="field full"><label for="fTitle"><b>Titel</b></label><input id="fTitle" placeholder="z. B. Mein neues Fotoalbum"></div>
+        <div class="field full"><label for="fDesc"><b>Beschreibung</b></label><textarea id="fDesc" rows="3" placeholder="Worum geht es? Ein bis drei Sätze."></textarea></div>
+        <div class="field"><label for="fLink"><b>Link</b> (optional)</label><input id="fLink" type="url" placeholder="https://…"></div>
+        <div class="field"><label for="fTags"><b>Hashtags</b> (optional, mit Komma)</label><input id="fTags" placeholder="Fotografie, Natur"></div>
+        <div class="field"><label for="fBy"><b>Von</b> (optional)</label><input id="fBy" placeholder="Dein Name oder @handle"></div>
+      </div>
+      <div class="row"><button type="button" class="primary" id="btnFree">Übernehmen</button></div>
+    </div>
+  </section>
+
+  <!-- 2 · Anschauen -->
+  <section class="step hidden" id="s2" aria-labelledby="h2">
+    <h2 id="h2"><span class="num" aria-hidden="true">2</span> Seite anschauen &amp; Bildschirmfoto</h2>
+    <p class="hint">Wähle oben eine Quelle mit „👁 Anschauen“ oder gib eine Adresse ein. Mit „📸 Bildschirmfoto“ fragt dein Browser, ob er diesen Tab aufnehmen darf. Wähle dann <b>diesen Tab</b>. Es wird genau ein Bild vom Vorschau-Rahmen gemacht, kein Video.</p>
+    <form id="pvForm" class="row wrap">
+      <div class="field grow"><label for="pvUrl"><b>Adresse</b></label><input id="pvUrl" type="url" placeholder="https://…" required></div>
+      <button type="submit">Anzeigen</button>
+    </form>
+    <div class="row wrap">
+      <div class="seg" role="group" aria-label="Breite der Vorschau">
+        <button type="button" class="small" data-dev="1440" aria-pressed="false">🖥 Desktop</button>
+        <button type="button" class="small" data-dev="820" aria-pressed="false">📱 Tablet</button>
+        <button type="button" class="small" data-dev="390" aria-pressed="true">📱 Handy</button>
+      </div>
+      <button type="button" class="primary" id="btnShot">📸 Bildschirmfoto</button>
+      <a class="btnlike small" id="pvOpen" href="#" target="_blank" rel="noopener">↗ In neuem Tab öffnen</a>
+    </div>
+    <p class="hint" id="pvInfo"></p>
+    <div class="pvbox" id="pvBox"><div class="pvscale" id="pvScale"><iframe id="pvFrame" title="Vorschau der Webseite" sandbox="allow-scripts allow-popups allow-forms" referrerpolicy="no-referrer" loading="lazy"></iframe></div></div>
+    <p class="hint">Manche Seiten verbieten die Anzeige in einem Rahmen. Dann bleibt die Vorschau leer. Öffne die Seite dann in einem neuen Tab und mach dort ein Bildschirmfoto (Windows: <kbd>Win</kbd>+<kbd>Umschalt</kbd>+<kbd>S</kbd>, Mac: <kbd>⌘</kbd>+<kbd>Umschalt</kbd>+<kbd>4</kbd>). Das Bild fügst du in Schritt 3 hinzu.</p>
+  </section>
+
+  <!-- 3 · Medien -->
+  <section class="step hidden" id="s3" aria-labelledby="h3">
+    <h2 id="h3"><span class="num" aria-hidden="true">3</span> Bilder &amp; Videos</h2>
+    <div class="row wrap">
+      <div class="field"><label for="cardFmt"><b>Projekt-Karte</b></label>
+        <select id="cardFmt"><option value="1080x1350">4:5 Hochformat (Instagram, Mastodon)</option><option value="1080x1080">1:1 Quadrat</option>
+          <option value="1080x1920">9:16 Story</option><option value="1200x630">16:9 Querformat (Link-Vorschau)</option></select></div>
+      <button type="button" id="btnCard">🖼 Karte erzeugen</button>
+    </div>
+    <div class="drop" id="drop">
+      <p>📎 Dateien hierher ziehen, mit <kbd>Strg</kbd>+<kbd>V</kbd> einfügen oder</p>
+      <button type="button" id="btnPickFiles">Dateien auswählen …</button>
+      <input type="file" id="fileInput" multiple accept="image/*,video/*" class="sr-only" tabindex="-1" aria-hidden="true">
+      <p class="muted small">JPG, PNG, WebP, GIF · MP4, WebM, MOV</p>
+    </div>
+    <h3 id="hSel">Deine Auswahl <span class="muted small" id="selCount"></span></h3>
+    <p class="hint">Reihenfolge = Reihenfolge im Beitrag. Die Bildbeschreibung (Alt-Text) hilft blinden Menschen und wird auf Mastodon, Bluesky, Misskey und Lemmy mitgeschickt.</p>
+    <ul class="selection" id="mediaList" aria-labelledby="hSel"></ul>
+  </section>
+
+  <!-- 4 · Studio -->
+  <section class="step hidden" id="s4" aria-labelledby="h4">
+    <h2 id="h4"><span class="num" aria-hidden="true">4</span> Studio: Text aufs Bild <span class="muted small">(optional)</span></h2>
+    <div class="stgrid">
+      <div>
+        <div class="dgrid">
+          <div class="field"><label for="stImg"><b>Bild</b></label><select id="stImg"></select></div>
+          <div class="field"><label for="stFmt"><b>Format</b></label>
+            <select id="stFmt"><option value="1080x1920">9:16 Story / Reel</option><option value="1080x1350" selected>4:5 Hochformat</option>
+              <option value="1080x1080">1:1 Quadrat</option><option value="1920x1080">16:9 Querformat</option></select></div>
+          <div class="field"><label for="stFit"><b>Bild einpassen</b></label>
+            <select id="stFit"><option value="blur">ganz zeigen, Rand unscharf</option><option value="cover">ausfüllen (beschneiden)</option></select></div>
+          <div class="field"><label for="stPos"><b>Textposition</b></label>
+            <select id="stPos"><option value="top">oben</option><option value="middle">Mitte</option><option value="bottom" selected>unten</option></select></div>
+          <div class="field full"><label for="stText"><b>Text</b></label><textarea id="stText" rows="3" placeholder="Dein Text auf dem Bild"></textarea></div>
+          <div class="rng"><label for="stSize">Schriftgröße</label><input id="stSize" type="range" min="32" max="140" step="2" value="64"><output for="stSize" id="stSizeOut">64 px</output></div>
+          <div class="field"><label for="stFont"><b>Schrift</b></label>
+            <select id="stFont"><option value="'Atkinson Hyperlegible', sans-serif">Atkinson Hyperlegible</option><option value="Lexend, sans-serif">Lexend</option>
+              <option value="OpenDyslexic, sans-serif">OpenDyslexic</option><option value="system-ui, sans-serif">Systemschrift</option></select></div>
+          <div class="field"><label for="stColor"><b>Textfarbe</b></label><input id="stColor" type="color" value="#ffffff"></div>
+          <div class="field"><label for="stBox"><b>Kastenfarbe</b></label><input id="stBox" type="color" value="#000000"></div>
+          <div class="rng"><label for="stAlpha">Kasten-Deckkraft</label><input id="stAlpha" type="range" min="0" max="1" step="0.05" value="0.75"><output for="stAlpha" id="stAlphaOut">75 %</output></div>
+        </div>
+        <p id="stContrast" class="hint" aria-live="polite"></p>
+        <p class="hint">Story-Formate lassen oben und unten Platz für die Bedienelemente der App. Der Text bleibt deshalb in der sicheren Zone.</p>
+        <div class="row wrap"><button type="button" class="primary" id="btnStAdd">➕ Zur Auswahl hinzufügen</button><button type="button" id="btnStDl">⬇ Herunterladen</button></div>
+      </div>
+      <figure class="stpv-wrap"><canvas id="stCanvas" width="1080" height="1350" role="img" aria-label="Vorschau des Studio-Bilds"></canvas>
+        <figcaption class="hint">Vorschau</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 5 · Texte -->
+  <section class="step hidden" id="s5" aria-labelledby="h5">
+    <h2 id="h5"><span class="num" aria-hidden="true">5</span> Texte</h2>
+    <div class="row wrap">
+      <div class="field"><label for="txLang"><b>Sprache</b></label>
+        <select id="txLang"><option value="de">Deutsch</option><option value="en">Englisch</option></select></div>
+      <div class="field grow"><label for="txLink"><b>Link im Beitrag</b></label><input id="txLink" type="url" placeholder="https://…"></div>
+      <button type="button" id="btnTexts">↻ Texte neu erzeugen</button>
+    </div>
+    <p class="hint" id="langInfo"></p>
+    <fieldset class="srcpick"><legend>Plattformen</legend>
+      <ul class="plats" id="platList"></ul>
+    </fieldset>
+    <div class="texts" id="texts"></div>
+  </section>
+
+  <!-- 6 · Posten -->
+  <section class="step hidden" id="s6" aria-labelledby="h6">
+    <h2 id="h6"><span class="num" aria-hidden="true">6</span> Veröffentlichen &amp; herunterladen</h2>
+    <p class="hint">Bei Plattformen mit 🔑 postet die Lite-Version direkt, wenn du unter „🔑 Konten“ Zugangsdaten eingetragen hast. Bei allen anderen öffnet sich ein Fenster mit dem fertigen Text, oder der Text wird kopiert. Bilder lädst du dort selbst hoch. Dafür gibt es den ZIP-Download.</p>
+    <div class="row wrap">
+      <button type="button" class="primary big" id="btnPublish">🚀 Veröffentlichen</button>
+      <button type="button" id="btnZip">⬇ Alles als ZIP</button>
+    </div>
+    <div class="results" id="results" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>repo2social Lite · © 2026 <a href="https://github.com/schelter87">schelter87</a> · <a href="https://github.com/schelter87/repo2social/blob/main/LICENSE">MIT-Lizenz</a> · Schriften: Atkinson Hyperlegible, Lexend, OpenDyslexic (SIL Open Font License) · <a href="https://github.com/schelter87/repo2social">Quellcode</a></p>
+</footer>
+
+<div id="srStatus" class="sr-only" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+
+<!-- Konten -->
+<dialog id="dlgAccounts" aria-labelledby="hAcc">
+  <div class="dlg">
+    <header><h2 id="hAcc">🔑 Konten</h2><button type="button" class="ghost" data-close aria-label="Schließen">✕</button></header>
+    <p class="hint">Nur nötig, wenn die Lite-Version direkt posten soll. Die Daten gehen nur an die jeweilige Plattform. Ohne Häkchen unten werden sie beim Schließen des Tabs vergessen.</p>
+    <details class="sgroup" open><summary>🐘 Mastodon</summary>
+      <div class="f"><label for="a-mastodon-url">Instanz</label><input id="a-mastodon-url" data-acc="mastodon.url" placeholder="https://mastodon.social"></div>
+      <div class="f"><label for="a-mastodon-token">Zugangstoken</label><input id="a-mastodon-token" data-acc="mastodon.token" type="password" autocomplete="off">
+        <div class="h">Einstellungen → Entwicklung → Neue Anwendung. Rechte: <code>write:statuses</code>, <code>write:media</code>, <code>read:accounts</code>. Dann „Dein Zugangstoken“ kopieren.</div></div>
+      <button type="button" class="small" data-test="mastodon">Verbindung testen</button></details>
+    <details class="sgroup"><summary>🦋 Bluesky</summary>
+      <div class="f"><label for="a-bluesky-handle">Handle</label><input id="a-bluesky-handle" data-acc="bluesky.handle" placeholder="name.bsky.social"></div>
+      <div class="f"><label for="a-bluesky-pass">App-Passwort</label><input id="a-bluesky-pass" data-acc="bluesky.pass" type="password" autocomplete="off">
+        <div class="h">Einstellungen → Datenschutz und Sicherheit → App-Passwörter. Nicht dein normales Passwort!</div></div>
+      <div class="f"><label for="a-bluesky-pds">Server (nur bei eigenem Server ändern)</label><input id="a-bluesky-pds" data-acc="bluesky.pds" placeholder="https://bsky.social"></div>
+      <button type="button" class="small" data-test="bluesky">Verbindung testen</button></details>
+    <details class="sgroup"><summary>🌐 Misskey (auch Sharkey, Firefish)</summary>
+      <div class="f"><label for="a-misskey-url">Instanz</label><input id="a-misskey-url" data-acc="misskey.url" placeholder="https://misskey.io"></div>
+      <div class="f"><label for="a-misskey-token">Zugangstoken</label><input id="a-misskey-token" data-acc="misskey.token" type="password" autocomplete="off">
+        <div class="h">Einstellungen → API → Zugangstoken erstellen. Rechte: Notizen schreiben, Drive schreiben.</div></div>
+      <button type="button" class="small" data-test="misskey">Verbindung testen</button></details>
+    <details class="sgroup"><summary>🐭 Lemmy</summary>
+      <div class="f"><label for="a-lemmy-url">Instanz</label><input id="a-lemmy-url" data-acc="lemmy.url" placeholder="https://feddit.org"></div>
+      <div class="f"><label for="a-lemmy-user">Benutzername oder E-Mail</label><input id="a-lemmy-user" data-acc="lemmy.user" autocomplete="off"></div>
+      <div class="f"><label for="a-lemmy-pass">Passwort</label><input id="a-lemmy-pass" data-acc="lemmy.pass" type="password" autocomplete="off"></div>
+      <div class="f"><label for="a-lemmy-comm">Community</label><input id="a-lemmy-comm" data-acc="lemmy.community" placeholder="opensource oder opensource@lemmy.ml"></div>
+      <button type="button" class="small" data-test="lemmy">Verbindung testen</button></details>
+    <details class="sgroup"><summary>🔗 Ohne Konto: Instanzen für „Teilen“-Fenster</summary>
+      <div class="f"><label for="a-share-mastodon">Mastodon-Instanz zum Teilen</label><input id="a-share-mastodon" data-acc="share.mastodon" placeholder="https://mastodon.social"></div>
+      <div class="f"><label for="a-share-misskey">Misskey-Instanz zum Teilen</label><input id="a-share-misskey" data-acc="share.misskey" placeholder="https://misskey.io"></div>
+      <div class="h">Ohne Zugangstoken öffnet sich dort ein Fenster mit dem fertigen Text.</div></details>
+    <label class="check"><input type="checkbox" id="accRemember"> Zugangsdaten in diesem Browser merken (nur auf deinem eigenen Gerät)</label>
+    <p id="accStatus" class="hint" aria-live="polite"></p>
+    <footer><button type="button" id="btnAccForget">Alles vergessen</button><button type="button" class="primary" data-close>Fertig</button></footer>
+  </div>
+</dialog>
+
+<!-- Anzeige -->
+<dialog id="dlgDisplay" aria-labelledby="hDisp">
+  <div class="dlg">
+    <header><h2 id="hDisp">⚙️ Anzeige</h2><button type="button" class="ghost" data-close aria-label="Schließen">✕</button></header>
+    <p class="hint">Alle Änderungen wirken sofort und werden in diesem Browser gespeichert.</p>
+    <div id="displayBody"></div>
+    <footer><button type="button" id="btnDisplayReset">Alles zurücksetzen</button><button type="button" class="primary" data-close>Fertig</button></footer>
+  </div>
+</dialog>
+
+<dialog id="dlgView" aria-label="Großansicht"><button type="button" class="close" data-close aria-label="Schließen">✕</button><div id="viewBody"></div></dialog>
+</body>
+
+</html>

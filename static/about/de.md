@@ -13,6 +13,9 @@ Das Programm läuft **auf deinem eigenen Rechner**. Es gibt keinen Server, kein 
 ### Kostet repo2social etwas?
 Nein. repo2social ist kostenlos und quelloffen. Kosten können nur bei einzelnen Plattformen entstehen: X (Twitter) berechnet jeden Beitrag über die Schnittstelle, Beiträge mit Link deutlich mehr. Alle anderen eingebauten Plattformen sind mit einem normalen, kostenlosen Konto nutzbar.
 
+### Gibt es eine Version ohne Installation?
+Ja: **repo2social Lite** unter [https://schelter87.github.io/repo2social/lite/](https://schelter87.github.io/repo2social/lite/). Sie ist eine einzelne HTML-Seite und läuft komplett im Browser. Sie kann GitHub-Projekte einlesen, Webseiten anschauen, Bildschirmfotos machen, Karten und Bilder mit Text erstellen, Texte für 20 Plattformen schreiben und direkt auf Mastodon, Bluesky, Misskey und Lemmy posten. Automatische Screenshots mit Lesbarkeits-Prüfung, Kurzvideos und die übrigen Plattform-Anbindungen gibt es nur in dieser Vollversion. Mehr unter **Dokumentation → Lite-Version**.
+
 ### Brauche ich ein GitHub-Konto?
 Nein. Wähle in Schritt 1 „Etwas anderes (ohne GitHub)“. Dann gibst du Titel, Beschreibung und optional einen Link ein und lädst eigene Fotos, Videos oder eine Webseite hoch. Ein GitHub-Token ist nur nötig, wenn du viele GitHub-Repos durchsuchst (sonst erlaubt GitHub nur 60 Anfragen pro Stunde) oder Bilder für Threads/Instagram über GitHub bereitstellen willst.
 
@@ -62,6 +65,19 @@ Klicke oben auf **💬 Feedback**. Du kannst die Meldung als GitHub-Issue öffne
 Für deine Inhalte bist du selbst verantwortlich. Fotografiere nur Seiten, die du zeigen darfst, nutze nur Musik, Bilder und Videos, an denen du die Rechte hast, und frag Personen, bevor du Fotos von ihnen veröffentlichst. Das hier ist keine Rechtsberatung.
 
 # Dokumentation
+
+## Lite-Version (im Browser, ohne Installation)
+Adresse: [https://schelter87.github.io/repo2social/lite/](https://schelter87.github.io/repo2social/lite/). Die Datei liegt im Repo unter `docs/lite/index.html`. Du kannst sie auch herunterladen und lokal öffnen. Dann fehlen nur die mitgelieferten Schriften, falls der Ordner `docs/fonts` nicht daneben liegt.
+
+**Ablauf in 6 Schritten:** 1. GitHub-Projekt oder Beitrag ohne GitHub · 2. Seite anschauen (Desktop, Tablet, Handy) und Bildschirmfoto · 3. Projekt-Karte, eigene Bilder und Videos, Bildbeschreibungen · 4. Studio: Text aufs Bild · 5. Texte pro Plattform · 6. Veröffentlichen oder ZIP herunterladen.
+
+**Unterschiede zur Vollversion:**
+- **Screenshots** macht die Lite-Version nicht automatisch. Sie zeigt die Seite in einem Rahmen in Desktop-, Tablet- oder Handy-Breite. „📸 Bildschirmfoto“ nimmt über die Bildschirmfreigabe des Browsers ein einzelnes Bild auf. Wähle dabei **diesen Tab**. Das klappt am Computer in Chrome, Edge und Firefox. Seiten, die die Anzeige in einem Rahmen verbieten (z. B. github.com), öffnest du in einem neuen Tab.
+- **Direkt posten** geht auf Mastodon, Bluesky, Misskey und Lemmy, sofern die Instanz Anfragen von anderen Webseiten erlaubt (CORS). Bei den anderen Plattformen öffnet sich ein Teilen-Fenster mit dem fertigen Text, oder du kopierst den Text. Bilder lädst du dort selbst hoch.
+- **Nicht enthalten:** Kurzvideos und Storys, Lesbarkeits-Prüfung, Link-Kürzer, KI-Texte, Bild-Hosting, gespeicherte Projekte.
+- **Gleich:** Anzeige-Einstellungen, Tastaturbedienung, Spracherkennung Deutsch/Englisch, Texte, Bildbeschreibungen, ZIP-Export.
+
+**Datenschutz in der Lite-Version:** Es gibt keinen Server. Die Seite lädt nichts von fremden Servern außer dem, was du auslöst: GitHub (beim Einlesen), die Seite in der Vorschau und die Plattformen, auf denen du postest. Zugangsdaten werden nur an die jeweilige Plattform geschickt und beim Schließen des Tabs vergessen. Mit „Zugangsdaten in diesem Browser merken“ speichert dein Browser sie. Mach das nur auf deinem eigenen Gerät. „Alles vergessen“ löscht sie wieder.
 
 ## Installation
 1. **Python 3.10 oder neuer** installieren (python.org).
@@ -294,6 +310,9 @@ Wer einen Fork betreibt, trägt unter 🔑 Konten → Feedback-Kanal ein eigenes
 # Versionen
 
 ## {{VERSION}}
+- **repo2social Lite:** neue Version ohne Installation, direkt im Browser (eine HTML-Datei auf GitHub Pages)
+
+## 0.5.1
 - **Lizenz:** jetzt MIT mit Urhebernennung (© 2026 schelter87) statt MIT-0, Dokumentation CC BY 4.0 statt CC0
 
 ## 0.5.0

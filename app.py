@@ -30,7 +30,7 @@ from platforms.base import Media
 ROOT = Path(__file__).resolve().parent
 DATA = config.DATA_DIR
 PORT = int(os.environ.get("PORT", "8787"))
-VERSION = "0.5.1"
+VERSION = "0.5.2"
 ORIGINAL_REPO = os.environ.get("R2S_ORIGINAL_REPO", "schelter87/repo2social")   # Forks: hier das eigene Repo eintragen
 
 app = FastAPI(title="repo2social")

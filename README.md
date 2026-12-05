@@ -6,12 +6,43 @@
 
 > Die vollständige, durchsuchbare Hilfe (FAQ, Dokumentation, Datenschutz, Lizenzen) steckt in der App unter **ℹ️ Über**: auf Deutsch, in einfacher Sprache und auf Englisch. Die Dateien liegen in `static/about/`.
 
+> 🧪 **Ohne Installation ausprobieren:** [repo2social Lite](https://schelter87.github.io/repo2social/lite/) läuft direkt im Browser. Mehr dazu unter [Lite-Version](#lite-version-direkt-im-browser).
+
 ## Inhalt
+- [Lite-Version: direkt im Browser](#lite-version-direkt-im-browser)
 - [Installieren und öffnen](#installieren-und-öffnen)
 - [Bedienen – die 7 Schritte](#bedienen--die-7-schritte)
 - [Konten verbinden](#konten-verbinden)
 - [Beenden, aktualisieren, Probleme lösen](#beenden-aktualisieren-probleme-lösen)
 - [English version](#repo2social--english)
+
+## Lite-Version: direkt im Browser
+
+**👉 https://schelter87.github.io/repo2social/lite/**
+
+Die Lite-Version ist eine einzelne HTML-Seite. Sie läuft komplett in deinem Browser, ohne Installation, ohne Server, ohne Tracking und ohne Cookies. Sie ist gut, um repo2social auszuprobieren oder schnell einen Beitrag zu machen. Die Datei liegt in [`docs/lite/index.html`](docs/lite/index.html).
+
+| | Lite (Browser) | Vollversion (installiert) |
+|---|---|---|
+| GitHub-Projekt einlesen, `index.html`, `sitemap.xml`, Ordner | ✅ | ✅ |
+| Beiträge ohne GitHub | ✅ | ✅ |
+| Deutsch/Englisch erkennen | ✅ | ✅ |
+| Webseite in Desktop-, Tablet- und Handy-Breite anschauen | ✅ | ✅ |
+| Screenshots | 📸 per Bildschirmfreigabe, von Hand | ✅ automatisch, mit Lesbarkeits-Prüfung |
+| Projekt-Karten, Bilder mit Text (Studio) | ✅ | ✅ |
+| Kurzvideos, Twitch-/Reels-Storys | ❌ | ✅ (mit FFmpeg) |
+| Eigene Fotos und Videos, Bildbeschreibungen | ✅ | ✅ |
+| Texte für 20 Plattformen | ✅ | ✅ (+ KI optional) |
+| Direkt posten | Mastodon, Bluesky, Misskey, Lemmy | + Threads, Instagram, LinkedIn, TikTok, PeerTube, Pixelfed, Telegram, Discord, X |
+| Andere Plattformen | Teilen-Fenster oder Text kopieren | Paket zum Hochladen |
+| Link-Kürzer, Projekte speichern | ❌ | ✅ |
+| ZIP-Download, Anzeige-Einstellungen, Tastatur | ✅ | ✅ |
+
+**So geht's:** Seite öffnen → Benutzername oder Repo-Link eingeben (oder „ohne GitHub“) → Quelle wählen und anschauen → Karte erzeugen, Bildschirmfoto machen oder eigene Bilder hinzufügen → Texte prüfen → „🚀 Veröffentlichen“ oder „⬇ Alles als ZIP“.
+
+**Zugangsdaten** trägst du unter „🔑 Konten“ ein. Sie werden nur an die jeweilige Plattform geschickt und standardmäßig beim Schließen des Tabs vergessen. Mit dem Häkchen „merken“ speichert dein Browser sie. Das solltest du nur auf deinem eigenen Gerät machen. Direktes Posten klappt nur, wenn die Instanz Anfragen von anderen Webseiten erlaubt (CORS). Bei Mastodon, Bluesky und Misskey ist das normal. Bei manchen Lemmy-Instanzen nicht.
+
+**Bildschirmfoto:** Klicke auf „📸 Bildschirmfoto“ und wähle im Fenster des Browsers **diesen Tab**. Das klappt in Chrome, Edge und Firefox am Computer, nicht auf dem Handy. Manche Seiten lassen sich nicht im Rahmen anzeigen. Dann öffnest du sie in einem neuen Tab und machst das Bildschirmfoto selbst.
 
 ## Installieren und öffnen
 
@@ -117,6 +148,18 @@ Forks und Weiterentwicklungen sind ausdrücklich erwünscht, siehe `CONTRIBUTING
 **Share projects, websites, photos and videos on many platforms at once** – with readable screenshots, images with text, short videos for Reels/TikTok/Shorts/Twitch Stories and ready-made post texts. Runs locally on your computer. No tracking. **MIT license**: free to use and fork – please credit [@schelter87](https://github.com/schelter87).
 
 > The full, searchable help (FAQ, documentation, privacy, licenses) is built into the app under **ℹ️ Über / About** – in German, plain German and English. The files are in `static/about/`.
+
+> 🧪 **Try it without installing:** [repo2social Lite](https://schelter87.github.io/repo2social/lite/) runs right in your browser. See [Lite version](#lite-version-right-in-your-browser).
+
+## Lite version: right in your browser
+
+**👉 https://schelter87.github.io/repo2social/lite/**
+
+The Lite version is a single HTML page ([`docs/lite/index.html`](docs/lite/index.html)). It runs entirely in your browser: no installation, no server, no tracking, no cookies. The interface is in German.
+
+- **Can do:** read GitHub projects (`index.html`, `sitemap.xml`, folders) or posts without GitHub, detect German/English, preview websites at desktop, tablet and phone width, take screenshots via your browser's screen sharing, create project cards and images with text, add your own photos and videos with alt text, write texts for 20 platforms, post directly to **Mastodon, Bluesky, Misskey and Lemmy**, open share windows for the others, download everything as a ZIP, and all the display/accessibility settings.
+- **Only in the full version:** automatic screenshots with readability check, short videos and stories, direct posting to Threads, Instagram, LinkedIn, TikTok, PeerTube, Pixelfed, Telegram, Discord and X, link shortener, AI texts, saved projects.
+- **Credentials** (under „🔑 Konten“) are only sent to the platform itself and are forgotten when you close the tab, unless you tick „merken“ (remember). Direct posting only works if the instance allows requests from other websites (CORS); that's normal for Mastodon, Bluesky and Misskey, but not every Lemmy instance.
 
 ## Install and open
 

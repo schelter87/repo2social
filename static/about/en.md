@@ -13,6 +13,9 @@ The app runs **on your own computer**. There is no server, no account with us, n
 ### Does repo2social cost anything?
 No. It is free and open source. Costs can only come from individual platforms: X (Twitter) charges for every post made through its API, and posts with a link cost noticeably more. All other built-in platforms work with a normal free account.
 
+### Is there a version without installing?
+Yes: **repo2social Lite** at [https://schelter87.github.io/repo2social/lite/](https://schelter87.github.io/repo2social/lite/). It is a single HTML page that runs entirely in your browser (interface in German). It reads GitHub projects, previews websites, takes screenshots via screen sharing, creates cards and images with text, writes texts for 20 platforms and posts directly to Mastodon, Bluesky, Misskey and Lemmy. Automatic screenshots with readability check, short videos and the other platform integrations are only in this full version. See **Documentation → Lite version**.
+
 ### Do I need a GitHub account?
 No. In step 1 choose "Something else (without GitHub)". Enter a title, a description and optionally a link, then upload your own photos, videos or a website. A GitHub token is only needed if you search many repositories (GitHub otherwise allows only 60 requests per hour) or want to host images for Threads/Instagram on GitHub.
 
@@ -62,6 +65,14 @@ Click **💬 Feedback** at the top. You can open it as a GitHub issue, send it b
 You are responsible for your content. Only capture pages you are allowed to show, only use music, images and videos you have the rights to, and ask people before publishing photos of them. This is not legal advice.
 
 # Documentation
+
+## Lite version (in the browser, no installation)
+Address: [https://schelter87.github.io/repo2social/lite/](https://schelter87.github.io/repo2social/lite/); file: `docs/lite/index.html`. Six steps: source (GitHub or without GitHub) · preview at desktop/tablet/phone width and screenshot · project card, own photos and videos with alt text · studio (text on image) · texts per platform · publish or download as ZIP.
+
+- **Screenshots** are not automatic: "📸 Bildschirmfoto" captures one frame of the preview via your browser's screen sharing (choose **this tab**; desktop Chrome, Edge, Firefox). Pages that forbid framing (e.g. github.com) must be opened in a new tab.
+- **Direct posting** to Mastodon, Bluesky, Misskey and Lemmy, if the instance allows cross-origin requests (CORS). Other platforms get a share window or copyable text.
+- **Not included:** short videos and stories, readability check, link shortener, AI texts, image hosting, saved projects.
+- **Privacy:** no server. Requests only go to GitHub, the previewed page and the platforms you post to. Credentials are sent only to the platform and forgotten when you close the tab unless you tick "merken" (remember) – only do that on your own device.
 
 ## Installation
 1. Install **Python 3.10 or newer** (python.org).
@@ -229,6 +240,9 @@ Click **💬 Feedback** at the top. Choose the type (bug, idea, accessibility, q
 # Versions
 
 ## {{VERSION}}
+- **repo2social Lite:** new version without installation, right in the browser (a single HTML file on GitHub Pages)
+
+## 0.5.1
 - **License:** now MIT with attribution (© 2026 schelter87) instead of MIT-0; documentation CC BY 4.0 instead of CC0
 
 ## 0.5.0
